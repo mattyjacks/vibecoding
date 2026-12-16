@@ -1,19 +1,31 @@
 {
   "name": "valleynet-pet",
-  "version": "1.0.0",
-  "description": "ValleyNet desktop pet — Valley overlay for Windows. Always-on-top transparent pet with idle, stretch, wave, sleep, happy, wander states.",
+  "version": "1.1.0",
+  "description": "ValleyNet desktop pet — Valley overlay (Windows/macOS/Linux) with GiveGigs sign-in + Valley Commander (approval-gated).",
   "main": "main.js",
   "license": "UNLICENSED",
   "private": true,
   "scripts": {
     "start": "electron .",
-    "check": "node --check main.js && node --check preload.js && node --check renderer/pet.js && echo OK",
-    "dist": "electron-builder --win portable",
+    "check": "node --check main.js && node --check preload.js && node --check givegigs.js && node --check renderer/pet.js && node --check renderer/cmdr.js && node --check renderer/tauri-bridge.js && echo OK",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "tauri:build:win": "tauri build --target x86_64-pc-windows-msvc",
+    "tauri:build:mac": "tauri build --target universal-apple-darwin",
+    "tauri:build:linux": "tauri build --target x86_64-unknown-linux-gnu",
+    "tauri:icon": "tauri icon assets/valley.webp",
+    "tauri:check": "tauri info",
+    "dist": "electron-builder --win portable --mac dmg --linux AppImage",
+    "dist:win": "electron-builder --win portable",
+    "dist:mac": "electron-builder --mac dmg",
+    "dist:linux": "electron-builder --linux AppImage",
     "make-assets-note": "echo Place valley.webp in assets/valley.webp (320px+ square, transparent background recommended)"
   },
   "devDependencies": {
     "electron": "^33.0.0",
-    "electron-builder": "^25.1.8"
+    "electron-builder": "^25.1.8",
+    "@tauri-apps/cli": "^2"
   },
   "build": {
     "appId": "com.mattyjacks.valleynet-pet",
@@ -21,9 +33,18 @@
     "win": {
       "target": ["portable"]
     },
+    "mac": {
+      "target": ["dmg"],
+      "category": "public.app-category.entertainment"
+    },
+    "linux": {
+      "target": ["AppImage"],
+      "category": "Utility"
+    },
     "files": [
       "main.js",
       "preload.js",
+      "givegigs.js",
       "renderer/**/*",
       "assets/valley.webp",
       "package.json"

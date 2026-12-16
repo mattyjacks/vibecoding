@@ -1,0 +1,1 @@
+Fix Tauri build: cargo check failed invalid boolean true expected AppImageConfig in tauri.conf.json bundle.linux.appimage, also windows.portable/macOS.dmg likely invalid. Correct to Tauri v2 schema, generate icons from assets/valley.webp if possible, rerun cargo check, fix all errors. Also ensure API key sign-in explicit.

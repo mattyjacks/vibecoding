@@ -21,8 +21,32 @@
       <button id="btnSleep" type="button" title="Sleep / wake">💤</button>
       <button id="btnWave" type="button" title="Wave">👋</button>
       <button id="btnGhost" type="button" title="Click-through on/off">👻</button>
+      <button id="btnToggleGg" type="button" title="GiveGigs / Commander">⚡</button>
+    </div>
+    <div id="ggPanel" class="hidden">
+      <div id="ggHeader"><span id="ggDot"></span><span id="ggStatus">GiveGigs ○ …</span></div>
+      <div id="ggSignin">
+        <button id="btnBrowserSignin" type="button">1) Sign in in browser</button>
+        <input id="ggToken" type="password" placeholder="2) paste API key" autocomplete="off" spellcheck="false">
+        <button id="btnSaveToken" type="button">Save key (encrypted)</button>
+      </div>
+      <div id="ggApp" class="hidden">
+        <div id="ggRow">
+          <input id="ggPrompt" type="text" placeholder="Ask Valley Commander…" autocomplete="off">
+          <button id="btnAsk" type="button">Ask</button>
+        </div>
+        <div id="ggReply" aria-live="polite"></div>
+        <div id="ggActions"></div>
+        <div id="ggFoot">
+          <button id="btnVerify" type="button">Verify</button>
+          <button id="btnMail" type="button">Mail</button>
+          <button id="btnSignOut" type="button">Sign out</button>
+        </div>
+      </div>
     </div>
   </div>
+  <script src="tauri-bridge.js"></script>
   <script src="pet.js"></script>
+  <script src="cmdr.js"></script>
 </body>
 </html>

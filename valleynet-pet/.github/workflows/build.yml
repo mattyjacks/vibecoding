@@ -1,0 +1,44 @@
+name: valleynet-pet builds
+
+on:
+  push:
+    paths:
+      - 'valleynet-pet/**'
+  pull_request:
+    paths:
+      - 'valleynet-pet/**'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: valleynet-pet
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm run check
+
+  build:
+    needs: check
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: valleynet-pet
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: valleynet-pet-${{ matrix.os }}
+          path: valleynet-pet/dist/

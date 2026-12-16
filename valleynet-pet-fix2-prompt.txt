@@ -1,0 +1,1 @@
+cargo check errors: tray module feature missing, bool deref main.rs:210, tray_by_id missing, type annotations tray event. Enable tauri tray-icon feature in Cargo.toml, fix all 6 errors, icons now present. Iterate until cargo check passes (shell may fail; Valley will rerun).

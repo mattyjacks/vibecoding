@@ -1,0 +1,48 @@
+# ValleyNet Pet — NEVER commit secrets, tokens, local settings, or build outputs.
+# Autopush runs every ~30 min, so this file is the safety net. DIE TRYING, not LEAK TRYING.
+
+# --- GiveGigs secrets (encrypted token store + local settings live in Electron userData,
+# --- NOT in the repo; these patterns cover accidental local copies / dev dumps) ---
+givegigs-secrets.json
+givegigs-token*.json
+*token*.json
+secrets.json
+settings.local.json
+.env
+.env.*
+!.env.example
+
+# --- Electron / Node build outputs ---
+dist/
+out/
+node_modules/
+*.log
+npm-debug.log*
+
+# --- Packaged apps ---
+*.exe
+*.dmg
+*.AppImage
+*.snap
+*.deb
+*.rpm
+*.zip
+
+# --- Tauri / Rust build outputs ---
+src-tauri/target/
+src-tauri/WixTools/
+src-tauri/gen/
+src-tauri/icons/*.png
+src-tauri/icons/*.icns
+src-tauri/icons/*.ico
+!src-tauri/icons/README.md
+Cargo.lock
+target/
+
+# --- OS junk ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- The pet sprite is provided privately; keep the placeholder, never commit a real key ---
+# assets/valley.webp is intentionally NOT ignored (it is the artwork, not a secret).

@@ -1,0 +1,1 @@
+Matthew Dec 16, 2026: ValleyNet Pet sign-in explicitly with GiveGigs API key (paste key, verify /api/ai/me, store OS-encrypted, show agent/scopes, sign out/replace). Keep browser sign-in optional. Never log/echo key.

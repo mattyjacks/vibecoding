@@ -64,6 +64,9 @@ function say(text, ms = 3200) {
 
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
+// Shared with cmdr.js: mail/task/reminder + Commander notices reuse the bubble.
+window.petSay = function (text, ms) { say(text, ms); };
+
 function setMode(mode) {
   state.mode = mode;
   pet.classList.remove('state-idle', 'state-stretch', 'state-wave', 'state-sleep', 'state-happy', 'state-walk', 'blink');
