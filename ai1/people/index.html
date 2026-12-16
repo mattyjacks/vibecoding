@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People — Valley's AI Playground</title>
+<meta name="description" content="Pages made live for real people by MattyJacks LLC.">
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/reset.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="stylesheet" href="../css/nav.css">
+<link rel="stylesheet" href="../css/hero.css">
+<link rel="stylesheet" href="../css/buttons.css">
+<link rel="stylesheet" href="../css/cards.css">
+<link rel="stylesheet" href="../css/game.css">
+<link rel="stylesheet" href="../css/forms.css">
+<link rel="stylesheet" href="../css/footer.css">
+<link rel="stylesheet" href="../css/animations.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/print.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap nav-row">
+<a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span><b data-site-name>Valley's AI Playground</b><small data-site-tagline>ai.mattyjacks.com · MattyJacks LLC</small></span></a>
+<button class="btn btn-small nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mainnav">Menu</button>
+<nav class="main-nav" data-main-nav id="mainnav" aria-label="Main"><ul>
+<li><a href="../index.html">Home</a></li><li><a href="../demos.html">Demos</a></li><li><a href="../game.html">Game</a></li><li><a href="../prompts.html">Prompts</a></li><li><a href="../workflow.html">Workflow</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="index.html">People</a></li>
+</ul></nav></div></header>
+<main id="main">
+<div class="hero starfield"><div class="wrap">
+<span class="hero-kicker">Built live, in front of real humans</span>
+<h1>Pages made <span class="neon-pink">for people</span></h1>
+<p class="hero-sub">Each page below was spun up in about five minutes at an event. Made with plain HTML, CSS, and JavaScript by MattyJacks LLC.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="mailto:matt@mattyjacks.com?subject=Make%20one%20for%20me">Get one made for you</a></div>
+</div></div>
+<section class="block"><div class="wrap">
+<h2>Gallery</h2>
+<p class="muted" id="galleryStatus">Loading…</p>
+<div class="card-grid" id="galleryGrid"></div>
+<noscript><p>This gallery needs JavaScript to list generated pages. Open the <code>people/</code> folder to browse them directly.</p></noscript>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap footer-grid">
+<div><h2 data-site-name>Valley's AI Playground</h2><p class="muted">An AI-made site by MattyJacks LLC. Content is AI-assisted and human-reviewed.</p><p>Questions: <a href="mailto:matt@mattyjacks.com">matt@mattyjacks.com</a></p></div>
+<div><h3>Explore</h3><ul><li><a href="../index.html">Home</a></li><li><a href="../demos.html">Demos</a></li><li><a href="../game.html">Game</a></li><li><a href="index.html">People</a></li></ul></div>
+<div><h3>Legal</h3><ul><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul><p class="muted">© <span data-year>2026</span> MattyJacks LLC · DIE TRYING</p></div>
+</div><div class="wrap footer-base"><p>ai.mattyjacks.com — Valley's AI Playground. Built with HTML, CSS, and classic JavaScript.</p></div></footer>
+<script src="../js/site-config.js"></script>
+<script src="../js/footer-year.js"></script>
+<script>
+/* Gallery: reads the people/people.json manifest that make-page.ps1 keeps updated. */
+(function () {
+  "use strict";
+  var status = document.getElementById("galleryStatus");
+  var grid = document.getElementById("galleryGrid");
+  function card(entry) {
+    var article = document.createElement("article");
+    article.className = "card";
+    var tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = entry.date || "Live-made";
+    var h3 = document.createElement("h3");
+    h3.textContent = entry.title || entry.slug;
+    var p = document.createElement("p");
+    p.textContent = entry.subtitle || "";
+    var links = document.createElement("div");
+    links.className = "card-links";
+    var a = document.createElement("a");
+    a.className = "btn btn-small";
+    a.href = entry.file;
+    a.textContent = "Open page";
+    links.appendChild(a);
+    article.appendChild(tag);
+    article.appendChild(h3);
+    article.appendChild(p);
+    article.appendChild(links);
+    return article;
+  }
+  fetch("people.json")
+    .then(function (res) {
+      if (!res.ok) { throw new Error("HTTP " + res.status); }
+      return res.json();
+    })
+    .then(function (entries) {
+      if (!entries || !entries.length) {
+        status.textContent = "No pages yet — run make-page.ps1 to create the first one.";
+        return;
+      }
+      status.textContent = entries.length + (entries.length === 1 ? " page" : " pages") + " and counting.";
+      entries.forEach(function (entry) { grid.appendChild(card(entry)); });
+    })
+    .catch(function () {
+      status.textContent = "Could not load people.json. Serve this folder over HTTP (e.g. 'python -m http.server' in ai1) — browsers block file:// fetch — or browse the people/ folder directly.";
+    });
+})();
+</script>
+</body>
+</html>

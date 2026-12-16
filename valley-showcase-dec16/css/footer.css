@@ -1,0 +1,10 @@
+/* MattyJacks demo — footer. */
+footer.site {
+  border-top: 1px solid var(--line);
+  margin-top: 26px; padding: 22px 0 40px; color: var(--muted);
+}
+footer.site strong { color: #fff; }
+body.light footer.site strong { color: #101736; }
+.foot-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 16px; }
+.foot-grid a { color: var(--blue); }
+.foot-base { margin-top: 14px; font-size: .88rem; }

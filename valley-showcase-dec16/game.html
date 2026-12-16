@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Neon reaction game: hit the glowing target before it jumps. 30 seconds, streaks, rising levels.">
+<title>MattyJacks LLC — Neon Reaction Game</title>
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/buttons.css">
+<link rel="stylesheet" href="css/cards.css">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/forms.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/print.css">
+<script src="js/main.js" defer></script>
+<script src="js/nav.js" defer></script>
+<script src="js/counters.js" defer></script>
+<script src="js/game.js" defer></script>
+<script src="js/cards.js" defer></script>
+<script src="js/workflow.js" defer></script>
+<script src="js/forms.js" defer></script>
+<script src="js/theme.js" defer></script>
+<script src="js/scroll.js" defer></script>
+<script src="js/footer-year.js" defer></script>
+<script src="js/accessibility.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#game">Skip to game</a>
+<div class="stars" id="stars" aria-hidden="true"></div>
+<nav class="top" aria-label="Site sections">
+  <div class="wrap">
+    <div class="brand"><a href="index.html"><b>MATTYJACKS</b> <span>LLC</span></a></div>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navList">Menu</button>
+    <ul id="navList">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="givegigs.html">GiveGigs</a></li>
+      <li><a href="game.html">Game</a></li>
+      <li><a href="prompts.html">Prompts</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="terms.html">Terms</a></li>
+    </ul>
+    <button class="flip-btn" id="themeToggle" type="button">Light mode</button>
+  </div>
+</nav>
+<div class="wrap" id="main">
+  <header class="page-head">
+    <span class="kicker">GIVEGIGS GAMES &#8226; 30-SECOND ROUND</span>
+    <h1>Neon <span class="px">reaction</span> game</h1>
+    <p class="lede">Hit the glowing target before it jumps. Every 5 hits the level rises and the target escapes faster. Click, tap, press <strong>1&#8211;9</strong>, or Tab + Enter. 30 seconds on the clock &#8212; streaks die on a miss. DIE TRYING.</p>
+  </header>
+  <section aria-label="Neon reaction game" id="game">
+    <div class="game-shell">
+      <div class="hud" aria-live="polite">
+        <div class="hud-row"><span class="k">Score</span><span class="v" id="scoreV">0</span></div>
+        <div class="hud-row"><span class="k">Time left</span><span class="v" id="timeV">30s</span></div>
+        <div class="hud-row"><span class="k">Streak</span><span class="v" id="streakV">0</span></div>
+        <div class="hud-row"><span class="k">Level</span><span class="v" id="levelV">1</span></div>
+        <div class="cta-row">
+          <button class="btn btn-pink" id="startBtn" type="button">Start</button>
+          <button class="btn btn-ghost" id="resetBtn" type="button">Restart</button>
+        </div>
+      </div>
+      <div>
+        <div class="arena" id="arena" role="group" aria-label="Target grid. Press keys 1 to 9 to hit."></div>
+        <p class="game-msg" id="gameMsg" aria-live="polite">Press <strong>Start</strong>, then smash the pink tile.</p>
+      </div>
+    </div>
+  </section>
+  <section aria-label="How to play">
+    <h2><span class="tick">///</span> How to play</h2>
+    <div class="prose">
+      <ul class="clean">
+        <li>Press <strong>Start</strong>. A pink tile lights up somewhere in the 3&#215;3 grid.</li>
+        <li>Hit it fast: the target window shrinks from 1200ms toward 450ms as you level up.</li>
+        <li>Every 5 hits raises the level. A miss &#8212; or a too-slow hit &#8212; resets your streak.</li>
+        <li>Keyboard: keys <strong>1&#8211;9</strong> map to tiles; tiles also take Tab + Enter.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><strong>Made by MattyJacks LLC</strong><br>Southern New Hampshire.<br>Questions? Email <a href="mailto:matt@mattyjacks.com">matt@mattyjacks.com</a></div>
+      <div><strong>Explore</strong><br><a href="index.html">Home</a> &#183; <a href="services.html">Services</a> &#183; <a href="givegigs.html">GiveGigs</a> &#183; <a href="game.html">Game</a> &#183; <a href="prompts.html">Prompts</a> &#183; <a href="about.html">About</a> &#183; <a href="contact.html">Contact</a></div>
+      <div><strong>Legal</strong><br><a href="privacy.html">Privacy Policy</a> &#183; <a href="terms.html">Terms of Use</a></div>
+    </div>
+    <div class="foot-base">&copy; <span data-year>2026</span> MattyJacks LLC. Demo site. DIE TRYING.</div>
+  </div>
+</footer>
+<button class="back-top" id="backTop" type="button">Top</button>
+</body>
+</html>

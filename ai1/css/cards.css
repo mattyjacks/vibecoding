@@ -1,0 +1,29 @@
+.card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.1rem;
+}
+.card h3 { margin-bottom: 0.4rem; }
+.card p { color: var(--muted); font-size: 0.96rem; }
+.card .tag {
+  display: inline-block;
+  font-size: 0.76rem;
+  border: 1px solid var(--blue);
+  color: var(--blue);
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+  margin-bottom: 0.5rem;
+}
+.card.givegigs { border-top: 3px solid var(--gold); }
+.card .card-links { margin-top: 0.8rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.stat {
+  text-align: left;
+  border: 1px solid var(--line);
+  background: #0a1130;
+  border-radius: 12px;
+  padding: 1rem;
+}
+.stat strong { display: block; font-size: 1.7rem; color: var(--blue); }

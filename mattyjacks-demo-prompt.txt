@@ -1,0 +1,20 @@
+GOAL: Expand C:\GitHub5\vibecoding\valley-showcase-dec16 into a fully functional MattyJacks demo site. Matthew directed Dec 16, 2026: many many CSS and JS files, several HTML pages, privacy policy based on New Hampshire law, terms of use, made by MattyJacks LLC, email matt@mattyjacks.com with any questions. Work only inside valley-showcase-dec16. Preserve existing showcase features.
+
+PAGES (several HTML, shared nav/footer on every page):
+- index.html — home: hero, services overview, stats, workflow, CTA
+- services.html — remote staffing, websites/AI/software, lead gen, merchant services, AI consulting, free AI Visibility Audit
+- givegigs.html — GiveGigs + GiveGigs Games, zero-fee hiring, free relationships paid computation
+- game.html — neon reaction game full page
+- prompts.html — prompt-engineering technique cards full page
+- about.html — MattyJacks LLC, Matthew Jackson, Valley Net AI concierge (AI disclosure), DIE TRYING
+- contact.html — contact form (front-end validation, mailto matt@mattyjacks.com compose, no backend), email matt@mattyjacks.com
+- privacy.html — Privacy Policy based on New Hampshire law: NH Consumer Protection Act (RSA 358-A), NH data breach notification (RSA 359-C:20), NH comprehensive privacy law SB255 / RSA 507-H effective Jan 1 2025 (consumer rights: access, correction, deletion, portability, opt-out of targeted ads/sale/profiling, appeal), data collected, cookies/local storage, third parties, security, children, changes, contact matt@mattyjacks.com, MattyJacks LLC, Southern New Hampshire. Note: demo site, template language, not legal advice.
+- terms.html — Terms of Use: acceptance, services description, demo nature, IP, user conduct, disclaimers, limitation of liability, indemnification, governing law State of New Hampshire, venue NH courts, changes, contact matt@mattyjacks.com, MattyJacks LLC.
+
+MANY CSS FILES (css/): variables.css, reset.css, base.css, layout.css, nav.css, hero.css, buttons.css, cards.css, game.css, forms.css, footer.css, animations.css, responsive.css, print.css — each linked appropriately, no giant inline styles.
+MANY JS FILES (js/): main.js, nav.js, counters.js, game.js, cards.js, workflow.js, forms.js, theme.js, scroll.js, footer-year.js, accessibility.js — classic scripts, file:// compatible, no external dependencies/network.
+
+Every page footer: "Made by MattyJacks LLC" + "Questions? Email matt@mattyjacks.com" + Privacy Policy + Terms of Use links + copyright with dynamic year.
+
+VERIFY: full file tree with byte sizes + line counts; node --check every JS file if node available; every internal link target exists; every CSS/JS reference resolves; grep privacy/terms for RSA citations, matt@mattyjacks.com, MattyJacks LLC; no inline style blocks of substance.
+SUCCESS: report pages count, CSS count, JS count, total files/lines/bytes, verification results.

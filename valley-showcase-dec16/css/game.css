@@ -1,0 +1,31 @@
+/* MattyJacks demo — neon reaction game. */
+.hud { display: grid; gap: 10px; align-content: start; }
+.hud-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border: 1px solid var(--line); border-radius: 12px;
+  padding: 10px 12px; background: #0a1128;
+}
+body.light .hud-row { background: #f4f6fc; }
+.hud-row .k { color: var(--muted); font-size: .82rem; }
+.hud-row .v { font-weight: 800; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+#scoreV { color: var(--pink); }
+#timeV { color: var(--blue); }
+#streakV { color: var(--good); }
+#levelV { color: #fff; }
+body.light #levelV { color: #101736; }
+.arena { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.cell {
+  min-height: 104px; border-radius: 16px; border: 1px solid var(--line);
+  background: #0a1128; color: var(--muted);
+  font-size: 1.1rem; font-weight: 700; cursor: pointer;
+}
+body.light .cell { background: #eef2fd; }
+.cell small { display: block; font-size: .72rem; font-weight: 400; color: var(--muted); }
+.cell.target {
+  background: #1a0f22; border-color: var(--pink); color: #fff;
+  box-shadow: 0 0 24px rgba(255, 47, 179, .55), inset 0 0 18px rgba(255, 47, 179, .25);
+}
+.cell.target small { color: #ffd7ef; }
+.game-msg { min-height: 1.6em; color: var(--muted); margin: 12px 2px 0; }
+.game-msg strong { color: #fff; }
+body.light .game-msg strong { color: #101736; }

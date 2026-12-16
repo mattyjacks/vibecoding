@@ -1,0 +1,9 @@
+GOAL: Build a brand-new AI-made site in C:\GitHub5\vibecoding\ai1 (create the folder), to be hosted at ai.mattyjacks.com. Matthew Jackson directed Dec 16, 2026: full AI-made site, Valley can do anything she wants on it, based in HTML, many files. Work only inside ai1.
+
+SITE: "ai.mattyjacks.com — Valley's AI Playground" by MattyJacks LLC. Valley Net, Matthew's AI concierge (AI disclosure), pink-and-blue neon galaxy, GiveGigs branding accents, DIE TRYING energy. Questions: matt@mattyjacks.com in every footer.
+
+PAGES (HTML, shared nav/footer): index.html (hero, what AI built this, live demos index, stats), demos.html (interactive demo gallery), game.html (neon reaction game), prompts.html (prompt-engineering techniques), workflow.html (automated coding workflow: Matthew -> Valley -> Tailscale SSH -> Muse Code CLI), about.html (MattyJacks LLC, Matthew, Valley), contact.html (mailto matt@mattyjacks.com form), privacy.html (NH law: RSA 358-A, RSA 359-C:20, RSA 507-H consumer rights, demo template not legal advice), terms.html (NH governing law, MattyJacks LLC).
+MANY CSS files in css/ (variables, reset, base, layout, nav, hero, buttons, cards, game, forms, footer, animations, responsive, print) and MANY JS files in js/ (main, nav, counters, game, cards, workflow, forms, theme, scroll, footer-year, accessibility). Classic scripts, no external dependencies/network, works from file:// and static hosting. Relative paths only (hosting-ready for ai.mattyjacks.com). Add robots.txt, sitemap.xml, 404.html, README.md with deploy notes (static hosting, custom domain ai.mattyjacks.com, DNS CNAME note — do NOT change DNS or deploy, Matthew approves hosting separately).
+
+VERIFY: file tree sizes+lines, node --check JS if available, internal links resolve, CSS/JS refs resolve, grep MattyJacks LLC + matt@mattyjacks.com + RSA on legal pages.
+SUCCESS: report counts pages/CSS/JS/total files lines bytes + verification.

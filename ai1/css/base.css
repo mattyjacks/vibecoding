@@ -1,0 +1,30 @@
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; }
+h1 { font-size: 2.4rem; }
+h2 { font-size: 1.6rem; margin-bottom: 0.6rem; }
+p { margin-bottom: 0.8rem; }
+a { color: var(--blue); }
+a:hover { color: var(--pink); }
+main { display: block; }
+code, pre { font-family: Consolas, monospace; }
+pre {
+  background: #05081a;
+  border: 1px solid var(--line);
+  padding: 0.9rem;
+  overflow-x: auto;
+  border-radius: 8px;
+}
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--gold);
+  color: #111;
+  padding: 0.5rem 1rem;
+}
+.skip-link:focus { left: 0; }

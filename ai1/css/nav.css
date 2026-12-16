@@ -1,0 +1,30 @@
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: rgba(7, 11, 26, 0.95);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.nav-row { display: flex; align-items: center; gap: 1rem; padding: 0.7rem 0; }
+.brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+.brand-mark {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--pink), var(--blue));
+  border: 2px solid #fff;
+}
+.brand b { color: var(--ink); }
+.brand small { display: block; color: var(--muted); font-size: 0.72rem; }
+nav.main-nav { margin-left: auto; }
+nav.main-nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem; list-style: none; }
+nav.main-nav a {
+  display: inline-block;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--ink);
+}
+nav.main-nav a:hover, nav.main-nav a[aria-current="page"] {
+  background: #16205a;
+  color: var(--blue);
+}
+.nav-toggle { display: none; }

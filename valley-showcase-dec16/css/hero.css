@@ -1,0 +1,36 @@
+/* MattyJacks demo — hero and terminal card. */
+header.hero { padding: 64px 0 30px; }
+.kicker {
+  display: inline-block;
+  font-family: Consolas, "Cascadia Code", monospace;
+  font-size: .8rem; letter-spacing: 1.5px; color: var(--blue);
+  border: 1px solid var(--line); padding: 6px 10px;
+  border-radius: 999px; background: #0a1128;
+}
+.terminal {
+  background: #05081a; border: 1px solid var(--line);
+  border-radius: 16px; overflow: hidden;
+}
+.terminal header {
+  display: flex; gap: 8px; align-items: center;
+  padding: 10px 14px; border-bottom: 1px solid var(--line);
+  color: var(--muted); font-size: .82rem;
+}
+.dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.dot-r { background: #ff5f57; }
+.dot-y { background: #febc2e; }
+.dot-g { background: #28c840; }
+.terminal pre {
+  margin: 0; padding: 16px;
+  font-family: Consolas, "Cascadia Code", monospace;
+  font-size: .84rem; line-height: 1.7; color: #d7e3ff; white-space: pre-wrap;
+}
+.terminal .p { color: var(--pink); }
+.terminal .b { color: var(--blue); }
+.terminal .g { color: var(--good); }
+.cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0 8px; }
+.hero-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.hero-badges span {
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 5px 12px; font-size: .8rem; color: var(--muted);
+}

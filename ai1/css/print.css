@@ -1,0 +1,6 @@
+@media print {
+  .site-header, .site-footer, .hero-actions, .game-stage, .no-print { display: none; }
+  body { background: #fff; color: #000; }
+  a { color: #000; text-decoration: underline; }
+  .panel, .card, .stat { border: 1px solid #000; background: #fff; }
+}

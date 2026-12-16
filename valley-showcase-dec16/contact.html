@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Contact MattyJacks LLC: front-end validated form that composes an email to matt@mattyjacks.com. No backend.">
+<title>MattyJacks LLC — Contact</title>
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/buttons.css">
+<link rel="stylesheet" href="css/cards.css">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/forms.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/print.css">
+<script src="js/main.js" defer></script>
+<script src="js/nav.js" defer></script>
+<script src="js/counters.js" defer></script>
+<script src="js/game.js" defer></script>
+<script src="js/cards.js" defer></script>
+<script src="js/workflow.js" defer></script>
+<script src="js/forms.js" defer></script>
+<script src="js/theme.js" defer></script>
+<script src="js/scroll.js" defer></script>
+<script src="js/footer-year.js" defer></script>
+<script src="js/accessibility.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="stars" id="stars" aria-hidden="true"></div>
+<nav class="top" aria-label="Site sections">
+  <div class="wrap">
+    <div class="brand"><a href="index.html"><b>MATTYJACKS</b> <span>LLC</span></a></div>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navList">Menu</button>
+    <ul id="navList">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="givegigs.html">GiveGigs</a></li>
+      <li><a href="game.html">Game</a></li>
+      <li><a href="prompts.html">Prompts</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="terms.html">Terms</a></li>
+    </ul>
+    <button class="flip-btn" id="themeToggle" type="button">Light mode</button>
+  </div>
+</nav>
+<div class="wrap" id="main">
+  <header class="page-head">
+    <span class="kicker">CONTACT &#8226; NO BACKEND</span>
+    <h1>Talk to <span class="bx">a human</span></h1>
+    <p class="lede">This form validates in your browser, then composes an email to <a href="mailto:matt@mattyjacks.com">matt@mattyjacks.com</a> in your own email app. Nothing is sent automatically and nothing is stored on a server.</p>
+  </header>
+  <section aria-label="Contact form">
+    <form class="contact" id="contactForm" novalidate>
+      <div class="field">
+        <label for="cfName">Name</label>
+        <input id="cfName" name="name" type="text" autocomplete="name" required>
+        <div class="err" id="cfNameErr" aria-live="polite"></div>
+      </div>
+      <div class="field">
+        <label for="cfEmail">Email</label>
+        <input id="cfEmail" name="email" type="email" autocomplete="email" required>
+        <div class="err" id="cfEmailErr" aria-live="polite"></div>
+      </div>
+      <div class="field">
+        <label for="cfTopic">Topic</label>
+        <select id="cfTopic" name="topic">
+          <option>Remote staffing</option>
+          <option>Websites / AI / software</option>
+          <option>Lead generation</option>
+          <option>Merchant services</option>
+          <option>AI consulting</option>
+          <option>Free AI Visibility Audit</option>
+          <option>GiveGigs</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="cfMsg">Message</label>
+        <textarea id="cfMsg" name="message" rows="6" required></textarea>
+        <div class="hint">At least 10 characters. Include the good stuff: timeline, budget, links.</div>
+        <div class="err" id="cfMsgErr" aria-live="polite"></div>
+      </div>
+      <div class="cta-row">
+        <button class="btn btn-pink" type="submit">Compose email</button>
+        <a class="btn btn-ghost" href="mailto:matt@mattyjacks.com">Or email directly</a>
+      </div>
+      <p class="form-note" id="cfStatus" aria-live="polite">Prefer your own app? Email <a href="mailto:matt@mattyjacks.com">matt@mattyjacks.com</a> with any questions.</p>
+    </form>
+  </section>
+</div>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><strong>Made by MattyJacks LLC</strong><br>Southern New Hampshire.<br>Questions? Email <a href="mailto:matt@mattyjacks.com">matt@mattyjacks.com</a></div>
+      <div><strong>Explore</strong><br><a href="index.html">Home</a> &#183; <a href="services.html">Services</a> &#183; <a href="givegigs.html">GiveGigs</a> &#183; <a href="game.html">Game</a> &#183; <a href="prompts.html">Prompts</a> &#183; <a href="about.html">About</a> &#183; <a href="contact.html">Contact</a></div>
+      <div><strong>Legal</strong><br><a href="privacy.html">Privacy Policy</a> &#183; <a href="terms.html">Terms of Use</a></div>
+    </div>
+    <div class="foot-base">&copy; <span data-year>2026</span> MattyJacks LLC. Demo site. DIE TRYING.</div>
+  </div>
+</footer>
+<button class="back-top" id="backTop" type="button">Top</button>
+</body>
+</html>

@@ -1,0 +1,17 @@
+/* MattyJacks demo — contact form. */
+form.contact {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 18px; padding: 22px; max-width: 640px;
+}
+.field { margin: 0 0 14px; }
+.field label { display: block; font-weight: 700; margin-bottom: 6px; }
+.field input, .field textarea, .field select {
+  width: 100%; border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 12px; background: #0a1128; color: var(--ink); font: inherit;
+}
+body.light .field input, body.light .field textarea, body.light .field select {
+  background: #fff; color: #101736;
+}
+.field .hint { color: var(--muted); font-size: .82rem; margin-top: 4px; }
+.field .err { color: var(--bad); font-size: .85rem; margin-top: 4px; min-height: 1.2em; }
+.form-note { color: var(--muted); font-size: .88rem; }

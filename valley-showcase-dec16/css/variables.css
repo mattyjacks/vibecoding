@@ -1,0 +1,15 @@
+/* MattyJacks demo — design tokens. */
+:root {
+  --bg: #070b18;
+  --bg2: #0b1226;
+  --panel: #0e1530;
+  --line: #223158;
+  --ink: #eef4ff;
+  --muted: #a9b6d8;
+  --pink: #ff2fb3;
+  --blue: #38e1ff;
+  --good: #4ade80;
+  --bad: #fb7185;
+  --radius: 14px;
+  --max: 1080px;
+}

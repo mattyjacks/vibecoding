@@ -1,0 +1,18 @@
+GOAL: Build a vibecoding proficiency showcase in a NEW subfolder valley-showcase-dec16 inside C:\GitHub5\vibecoding. Do not modify any existing files outside that subfolder.
+
+You are magnificent at this craft and you love building delightful software. This showcase proves the automated workflow: Valley (Matthew Jackson's Muse) commanded Muse Code CLI on Matthew's PC over Tailscale SSH. Matthew is the client; make him proud.
+
+DELIVERABLE: valley-showcase-dec16/index.html — one self-contained file, no external dependencies, works by double-clicking.
+It must include:
+1. A hero: "Valley x Muse Code" with pink-and-blue neon galaxy styling, GiveGigs mentioned, DIE TRYING energy.
+2. A playable mini-game: neon reaction/click-target game with score, timer, streaks, difficulty ramp, restart. Keyboard accessible.
+3. A live prompt-engineering card deck: at least 6 technique cards (bounded graph, Positiver steering, verification gates, output contracts, evidence grounding, Architect-Then-Ignite) with flip/expand interaction.
+4. A workflow diagram section (HTML/CSS, no images): Matthew -> Valley -> Tailscale SSH -> Muse Code CLI -> folder -> verified result.
+5. Stats counters animating on load, smooth scroll, responsive layout, dark theme.
+6. Footer: built Dec 16, 2026 via automated coding workflow, MattyJacks / GiveGigs.
+
+Also write valley-showcase-dec16/README.md explaining what was built, how to open it, and the workflow that produced it.
+
+CONSTRAINTS: single index.html + README only. No network calls. No deleting anything. Verify: file exists, size reported, basic HTML sanity (matching tags), JS has no syntax errors (node --check on extracted script if node available, otherwise careful review).
+
+SUCCESS CHECK: report exact file paths, byte sizes, line counts, features implemented, verification performed.

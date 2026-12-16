@@ -1,0 +1,16 @@
+GOAL: Refactor C:\GitHub5\vibecoding\valley-showcase-dec16 from single-file into a proper multi-file project. Matthew directed Dec 16, 2026: multiple files instead of everything in a single index.html. Work only inside valley-showcase-dec16.
+
+STRUCTURE:
+- index.html — markup only, links css/style.css, loads js modules
+- css/style.css — all styles (neon galaxy theme, responsive, dark)
+- js/main.js — entry, smooth scroll, animated counters
+- js/game.js — neon reaction game (score, timer, streaks, difficulty, restart, keyboard)
+- js/cards.js — prompt-engineering technique cards data + flip/expand rendering (at least 6)
+- js/workflow.js — workflow diagram rendering/animation
+- README.md — update: file map, how to run (double-click index.html; note ES modules may need a local server — if so, use classic scripts with defer instead so file:// works, and document it)
+
+RULES: preserve every existing feature and visual quality; no external dependencies/network; no deleting content; keep GiveGigs/DIE TRYING branding. Prefer classic scripts (file:// compatible) unless modules demonstrably work from file://.
+
+VERIFY: list all files with byte sizes and line counts; JS syntax check each file (node --check if available); confirm index.html references resolve to existing files; grep that no large inline <style> or inline game logic remains in index.html.
+
+SUCCESS: report file tree, sizes, lines, verification results.

@@ -1,0 +1,16 @@
+:root {
+  --bg: #070b1a;
+  --bg-2: #0b1230;
+  --ink: #eef4ff;
+  --muted: #aab8d8;
+  --pink: #ff4fd8;
+  --blue: #38e1ff;
+  --gold: #ffcf5c;
+  --card: #0e1633;
+  --line: #22305f;
+  --ok: #5cffb1;
+  --warn: #ffb15c;
+  --radius: 12px;
+  --font-body: "Segoe UI", Verdana, Geneva, Tahoma, sans-serif;
+  --font-display: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+}

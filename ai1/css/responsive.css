@@ -1,0 +1,10 @@
+@media (max-width: 860px) {
+  .grid-2, .grid-3, .card-grid, .split, .stat-row, .footer-grid { grid-template-columns: 1fr; }
+  .hero { padding: 2.2rem 0 1.8rem; }
+  h1 { font-size: 1.9rem; }
+  nav.main-nav { margin-left: 0; width: 100%; }
+  nav.main-nav ul { display: none; }
+  nav.main-nav.open ul { display: flex; flex-direction: column; }
+  .nav-toggle { display: inline-block; margin-left: auto; }
+  .nav-row { flex-wrap: wrap; }
+}

@@ -1,0 +1,32 @@
+.hero {
+  padding: 3.5rem 0 2.5rem;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(600px 220px at 18% 18%, rgba(255, 79, 216, 0.22), transparent 70%),
+    radial-gradient(700px 260px at 82% 30%, rgba(56, 225, 255, 0.20), transparent 70%);
+}
+.hero-kicker {
+  display: inline-block;
+  border: 1px solid var(--pink);
+  color: var(--pink);
+  border-radius: 999px;
+  padding: 0.2rem 0.8rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  margin-bottom: 1rem;
+}
+.hero h1 { max-width: 22ch; margin-bottom: 0.8rem; }
+.hero h1 .neon-pink { color: var(--pink); }
+.hero h1 .neon-blue { color: var(--blue); }
+.hero-sub { max-width: 62ch; color: var(--muted); font-size: 1.08rem; }
+.hero-actions { display: flex; gap: 0.75rem; margin-top: 1.2rem; flex-wrap: wrap; }
+.hero-note { margin-top: 1rem; font-size: 0.92rem; }
+.die-trying {
+  border: 2px dashed var(--gold);
+  color: var(--gold);
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  border-radius: 10px;
+  margin-top: 1rem;
+  font-weight: bold;
+}

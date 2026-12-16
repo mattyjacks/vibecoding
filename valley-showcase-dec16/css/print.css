@@ -1,0 +1,9 @@
+/* MattyJacks demo — print: clean light output, hide game chrome. */
+@media print {
+  nav.top, .back-top, .cta-row, #stars, .terminal { display: none !important; }
+  body { background: #fff; color: #000; }
+  .wrap { max-width: none; }
+  .card, .stat, .svc, .game-shell, .flow { break-inside: avoid; }
+  a { color: #000; }
+  a[href^="mailto:"]::after { content: " (" attr(href) ")"; }
+}

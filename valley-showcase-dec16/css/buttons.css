@@ -1,0 +1,23 @@
+/* MattyJacks demo — buttons. */
+.btn {
+  display: inline-block; border: 0; cursor: pointer; text-decoration: none;
+  font-weight: 700; padding: 12px 18px; border-radius: 999px; font-size: .95rem;
+}
+.btn-pink {
+  background: var(--pink); color: #14040f;
+  box-shadow: 0 0 22px rgba(255, 47, 179, .45);
+}
+.btn-pink:hover, .btn-pink:focus-visible { filter: brightness(1.1); }
+.btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn-ghost:hover, .btn-ghost:focus-visible { border-color: var(--blue); color: #fff; }
+body.light .btn-ghost:hover, body.light .btn-ghost:focus-visible { color: #000; }
+.flip-btn {
+  margin-top: 12px; background: transparent; border: 1px solid var(--line);
+  color: var(--ink); border-radius: 999px; padding: 8px 14px;
+  cursor: pointer; font-weight: 700; font-size: .85rem;
+}
+.flip-btn:hover, .flip-btn:focus-visible { border-color: var(--pink); color: #fff; }
+body.light .flip-btn:hover, body.light .flip-btn:focus-visible { color: #000; }
+.btn:focus-visible, .flip-btn:focus-visible, .cell:focus-visible {
+  outline: 3px solid var(--blue); outline-offset: 2px;
+}

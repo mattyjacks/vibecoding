@@ -1,0 +1,41 @@
+/* MattyJacks demo — page layout grids and sections. */
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+section { padding: 34px 0; }
+.hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: start; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 22px 0 6px; }
+.stat {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 16px; text-align: left;
+}
+.stat:nth-child(odd) { border-top: 2px solid var(--pink); }
+.stat:nth-child(even) { border-top: 2px solid var(--blue); }
+.stat .n { font-size: 1.9rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+body.light .stat .n { color: #101736; }
+.stat .l { color: var(--muted); font-size: .86rem; }
+.game-shell {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 20px;
+  padding: 20px; display: grid; grid-template-columns: 280px 1fr; gap: 20px;
+}
+.deck { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.flow {
+  display: flex; align-items: stretch; gap: 0; flex-wrap: wrap;
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 18px; padding: 18px; list-style: none; margin: 0;
+}
+.flow li {
+  flex: 1 1 140px; min-width: 140px; background: #0a1128;
+  border: 1px solid var(--line); border-radius: 12px;
+  padding: 12px; text-align: center; position: relative; margin: 6px;
+}
+body.light .flow li { background: #f4f6fc; }
+.flow li strong { display: block; color: #fff; font-size: .9rem; }
+body.light .flow li strong { color: #101736; }
+.flow li span { color: var(--muted); font-size: .78rem; }
+.flow li.done { border-color: var(--good); }
+.flow-note { color: var(--muted); font-size: .88rem; margin-top: 12px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.page-head { padding: 48px 0 10px; }
+.prose { max-width: 72ch; color: var(--muted); }
+.prose strong, .prose h3 { color: #fff; }
+body.light .prose strong, body.light .prose h3 { color: #101736; }
+.prose h3 { margin: 22px 0 6px; }

@@ -1,0 +1,12 @@
+GOAL: Make C:\GitHub5\vibecoding\ai1 (ai.mattyjacks.com) trivially modifiable in 5 minutes at events, so Matthew can spin up a page made just for a person he meets, live in front of them. Work only inside ai1. Preserve existing site.
+
+BUILD:
+1. js/site-config.js — ONE config object Matthew edits: site name, owner, email, colors, nav links, hero text, services, socials. All pages read from it where feasible.
+2. templates/person-page.html — copy-paste template page: "Made for {NAME}" hero, their business, 3 tailored ideas, CTA to matt@mattyjacks.com, MattyJacks LLC footer, privacy/terms links. Placeholders clearly marked {{NAME}} {{BUSINESS}} {{IDEA1}} etc.
+3. templates/business-page.html + templates/event-page.html — same pattern.
+4. make-page.ps1 + make-page.bat in ai1 root: prompts for name/business/ideas (or accepts args), copies template, replaces placeholders, writes people/<slug>.html, prints the file path + local URL. No dependencies beyond PowerShell.
+5. EVENT-MODE.md — 5-minute event playbook: exact steps, timing breakdown (1 min ask, 2 min generate, 1 min tweak config/colors, 1 min show/share), example commands, troubleshooting.
+6. people/index.html — gallery listing generated person pages (JS reads a people/people.json manifest that make-page.ps1 updates).
+7. README update: easy-modify section first.
+
+VERIFY: run make-page.ps1 non-interactively with test args (name "Test Person", business "Test Bakery") creating people/test-person.html, confirm placeholders replaced, manifest updated, then keep the test page as example. JS syntax check. Report files/sizes/lines + exact 5-minute steps.

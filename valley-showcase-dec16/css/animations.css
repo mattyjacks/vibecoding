@@ -1,0 +1,16 @@
+/* MattyJacks demo — small animations. */
+@keyframes floatIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.reveal { animation: floatIn .5s ease both; }
+.flow li { transition: opacity .5s ease, transform .5s ease; }
+.cell { transition: background .12s ease, box-shadow .12s ease; }
+.btn { transition: filter .15s ease, border-color .15s ease; }
+.back-top {
+  position: fixed; right: 16px; bottom: 16px; z-index: 20;
+  border: 1px solid var(--line); background: var(--panel);
+  color: var(--ink); border-radius: 999px; padding: 10px 14px;
+  cursor: pointer; display: none;
+}
+.back-top.show { display: inline-block; }

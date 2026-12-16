@@ -1,0 +1,30 @@
+/* MattyJacks demo — top navigation. */
+nav.top {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(7, 11, 24, .92);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(6px);
+}
+body.light nav.top { background: rgba(255, 255, 255, .94); }
+nav.top .wrap {
+  display: flex; align-items: center; gap: 16px;
+  padding-top: 12px; padding-bottom: 12px;
+}
+.brand { font-weight: 800; letter-spacing: .4px; white-space: nowrap; }
+.brand b { color: var(--pink); }
+.brand span { color: var(--blue); }
+.brand a { text-decoration: none; }
+nav.top ul {
+  display: flex; gap: 14px; list-style: none;
+  margin: 0 0 0 auto; padding: 0; flex-wrap: wrap;
+}
+nav.top a { color: var(--muted); text-decoration: none; font-size: .92rem; }
+nav.top a:hover, nav.top a:focus-visible { color: #fff; text-decoration: underline; }
+body.light nav.top a:hover, body.light nav.top a:focus-visible { color: #000; }
+nav.top a[aria-current="page"] { color: #fff; font-weight: 700; }
+body.light nav.top a[aria-current="page"] { color: #000; }
+.nav-toggle {
+  display: none; margin-left: auto;
+  background: transparent; border: 1px solid var(--line);
+  color: var(--ink); border-radius: 10px; padding: 8px 12px; cursor: pointer;
+}

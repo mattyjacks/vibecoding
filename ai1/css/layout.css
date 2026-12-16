@@ -1,0 +1,21 @@
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
+section.block { padding: 2.5rem 0; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.split { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2rem; align-items: start; }
+.starfield {
+  background-image: radial-gradient(1px 1px at 12% 22%, #fff 60%, transparent 61%),
+    radial-gradient(1px 1px at 68% 8%, #fff 60%, transparent 61%),
+    radial-gradient(1.5px 1.5px at 82% 34%, var(--blue) 60%, transparent 61%),
+    radial-gradient(1.5px 1.5px at 28% 66%, var(--pink) 60%, transparent 61%),
+    radial-gradient(1px 1px at 45% 82%, #fff 60%, transparent 61%),
+    radial-gradient(2px 2px at 55% 48%, #fff 55%, transparent 62%);
+}
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+.muted { color: var(--muted); }
+.gold { color: var(--gold); }

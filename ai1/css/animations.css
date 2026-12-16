@@ -1,0 +1,13 @@
+@keyframes twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes drift { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+.twinkle { animation: twinkle 3s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none; transition: none; }
+}
+.reveal { opacity: 1; }
+.reveal.is-visible { outline: none; }
+.neon-line {
+  height: 2px;
+  background: linear-gradient(90deg, var(--pink), var(--blue));
+  border: 0;
+}

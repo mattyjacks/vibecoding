@@ -1,0 +1,17 @@
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: #05081a;
+  padding: 2rem 0 1rem;
+  margin-top: 2rem;
+}
+.footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 1.5rem; }
+.site-footer h2, .site-footer h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+.site-footer ul { list-style: none; }
+.site-footer li { margin-bottom: 0.3rem; }
+.footer-base {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}

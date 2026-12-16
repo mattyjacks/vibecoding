@@ -1,0 +1,18 @@
+.game-stage {
+  border: 2px solid var(--blue);
+  border-radius: 16px;
+  min-height: 260px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 2rem;
+  background: #05081a;
+  cursor: pointer;
+  user-select: none;
+}
+.game-stage.waiting { border-color: var(--pink); }
+.game-stage.ready { background: #0d3a2a; border-color: var(--ok); }
+.game-hud { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1rem 0; }
+.game-hud .panel { flex: 1 1 160px; }
+#reactionLog { list-style: none; }
+#reactionLog li { border-bottom: 1px dotted var(--line); padding: 0.3rem 0; }

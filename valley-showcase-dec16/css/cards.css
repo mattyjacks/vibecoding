@@ -1,0 +1,31 @@
+/* MattyJacks demo — prompt cards and service cards. */
+.card {
+  background: #0c1330; border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 0; overflow: hidden;
+}
+body.light .card { background: #fff; }
+.card:nth-child(3n+1) { box-shadow: inset 0 3px 0 var(--pink); }
+.card:nth-child(3n+2) { box-shadow: inset 0 3px 0 var(--blue); }
+.card:nth-child(3n) { box-shadow: inset 0 3px 0 #7c8aff; }
+.card-body { padding: 16px; }
+.card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+.card .tag {
+  font-family: Consolas, monospace; font-size: .72rem; color: var(--blue);
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.card p { margin: 8px 0; color: var(--muted); font-size: .9rem; }
+.card .back { display: none; border-top: 1px dashed var(--line); margin-top: 12px; padding-top: 12px; }
+.card.open .back { display: block; }
+.card code {
+  display: block; font-family: Consolas, monospace; font-size: .78rem;
+  background: #05081a; border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px; margin-top: 8px; color: #d7e3ff; white-space: pre-wrap;
+}
+.svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.svc {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 18px;
+}
+.svc h3 { margin: 0 0 8px; }
+.svc p { color: var(--muted); font-size: .92rem; }
+.svc a { color: var(--blue); }

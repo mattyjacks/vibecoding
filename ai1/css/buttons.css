@@ -1,0 +1,15 @@
+.btn {
+  display: inline-block;
+  border-radius: 10px;
+  padding: 0.6rem 1.1rem;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  background: #141d4a;
+  color: var(--ink);
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--blue); color: var(--blue); }
+.btn-primary { background: var(--pink); border-color: var(--pink); color: #180a14; font-weight: bold; }
+.btn-primary:hover { color: #180a14; filter: brightness(1.1); }
+.btn-ghost { background: transparent; }
+.btn-small { padding: 0.35rem 0.7rem; font-size: 0.9rem; }
