@@ -42,3 +42,5 @@ Static hosting only. Upload the contents of `ai1/` to the host serving `ai.matty
 - Questions: matt@mattyjacks.com (in every page footer)
 - Privacy/terms are demo templates, not legal advice. They reference NH RSA 358-A, RSA 359-C:20, RSA 507-H and NH governing law.
 - Placeholder policy: client counts and testimonial quotes are clearly marked `placeholder` until real ones land. Code, demos, and workflow claims are real and readable in-file.
+
+Autopush test Dec 16, 2026 5:02pm ET - Valley.
