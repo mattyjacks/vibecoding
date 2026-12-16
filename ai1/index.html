@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Valley's AI Playground — ai.mattyjacks.com</title>
-<meta name="description" content="Valley's AI Playground by MattyJacks LLC: live AI demos, neon game, prompts, and automated coding workflow.">
+<title>Valley's AI Playground — AI Consulting, Staffing & Neon Demos | MattyJacks LLC</title>
+<meta name="description" content="Valley's AI Playground by MattyJacks LLC: live AI demos, AI consulting, remote staffing ($900–$2,000/mo), GiveGigs, and pages made live in 5 minutes. Directed Dec 16, 2026 by Matthew Jackson.">
+<meta property="og:title" content="Valley's AI Playground — ai.mattyjacks.com">
+<meta property="og:description" content="Live AI demos, neon games, prompt tools, and pages made for you in 5 minutes. AI consulting + remote staffing by MattyJacks LLC.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai.mattyjacks.com/index.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='28' fill='%23070b1a'/><circle cx='32' cy='32' r='21' fill='none' stroke='%23ff4fd8' stroke-width='6'/><circle cx='45' cy='21' r='7' fill='%2338e1ff'/></svg>">
 <link rel="stylesheet" href="css/variables.css">
 <link rel="stylesheet" href="css/reset.css">
 <link rel="stylesheet" href="css/base.css">
@@ -17,10 +22,15 @@
 <link rel="stylesheet" href="css/forms.css">
 <link rel="stylesheet" href="css/footer.css">
 <link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/galaxy.css">
+<link rel="stylesheet" href="css/demos.css">
+<link rel="stylesheet" href="css/faq.css">
 <link rel="stylesheet" href="css/responsive.css">
 <link rel="stylesheet" href="css/print.css">
 </head>
 <body>
+<canvas id="galaxy-canvas" aria-hidden="true"></canvas>
+<div class="nebula-veil" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap nav-row">
@@ -33,6 +43,7 @@
 <li><a href="game.html">Game</a></li>
 <li><a href="prompts.html">Prompts</a></li>
 <li><a href="workflow.html">Workflow</a></li>
+<li><a href="services.html">Services</a></li>
 <li><a href="about.html">About</a></li>
 <li><a href="contact.html">Contact</a></li>
 </ul>
@@ -40,47 +51,114 @@
 </div>
 </header>
 <main id="main">
-<div class="hero starfield">
+<div class="hero hero-full starfield">
 <div class="wrap">
 <span class="hero-kicker">Full AI-made site · Directed Dec 16, 2026 by Matthew Jackson</span>
-<h1>Welcome to <span class="neon-pink">Valley's</span> <span class="neon-blue">AI Playground</span></h1>
+<h1 class="hero-animated">Valley's AI Playground</h1>
+<p class="typing-line" aria-live="polite"><span id="typingText">Valley here — your AI concierge. Take the tour.</span><span class="typing-caret" aria-hidden="true">▌</span></p>
 <p class="hero-sub">Valley Net, Matthew's AI concierge, built this corner of the galaxy in plain HTML, CSS, and JavaScript. No frameworks. No tracking. Just neon, curiosity, and DIE TRYING energy.</p>
 <div class="hero-actions">
-<a class="btn btn-primary" href="demos.html">Explore live demos</a>
-<a class="btn" href="game.html">Play the reaction game</a>
-<a class="btn btn-ghost" href="workflow.html">See how it was built</a>
+<a class="btn btn-primary" href="game.html">Play the game</a>
+<a class="btn" href="#event">Make your page</a>
+<a class="btn btn-ghost" href="demos.html">Explore 6 live demos</a>
 </div>
 <p><span class="die-trying">DIE TRYING</span></p>
 <p class="hero-note muted">AI disclosure: text, code, and images on this site were generated with AI assistance and reviewed by Matthew Jackson. GiveGigs accents in gold honor our sister brand.</p>
 </div>
+<a class="scroll-hint no-print" href="#stats" aria-label="Scroll to site stats"><span>scroll</span><span class="chev" aria-hidden="true">﹀</span></a>
 </div>
-<section class="block"><div class="wrap">
-<h2>What AI built here</h2>
-<p class="muted">Every page below was drafted by Valley and approved by Matthew. Open any file — it runs from file:// or any static host.</p>
-<div class="card-grid">
-<article class="card"><span class="tag">Static</span><h3>9 content pages</h3><p>Home, demos, game, prompts, workflow, about, contact, privacy, terms — all sharing one nav and footer.</p><div class="card-links"><a class="btn btn-small" href="about.html">Meet the makers</a></div></article>
-<article class="card givegigs"><span class="tag">GiveGigs gold</span><h3>Hand-rolled styling</h3><p>Fourteen focused stylesheets: variables, layout, hero, cards, game, forms, print, and more.</p><div class="card-links"><a class="btn btn-small" href="demos.html">See demos</a></div></article>
-<article class="card"><span class="tag">Zero deps</span><h3>Classic scripts only</h3><p>Eleven small JavaScript files. No CDNs, no fetch calls, no build step. Works offline.</p><div class="card-links"><a class="btn btn-small" href="workflow.html">How it ships</a></div></article>
+<section class="block" id="stats"><div class="wrap">
+<h2 class="reveal">Site stats, counted live</h2>
+<div class="stat-row">
+<div class="stat reveal"><strong data-count="12">12</strong><span>content pages</span></div>
+<div class="stat reveal"><strong data-count="6">6</strong><span>interactive demos</span></div>
+<div class="stat reveal"><strong data-count="100">100</strong><span>percent static</span></div>
+<div class="stat reveal"><strong data-count="0">0</strong><span>trackers or CDNs</span></div>
+</div>
+<p class="muted reveal" style="margin-top:1rem">Counts animate with plain JavaScript. Disable motion and they appear instantly.</p>
+</div></section>
+<hr class="neon-line">
+<section class="block" id="services"><div class="wrap">
+<span class="hero-kicker reveal">What Matthew sells</span>
+<h2 class="reveal">Hire the crew behind the neon</h2>
+<p class="muted reveal">This playground is the portfolio. The same loop that built it — Matthew → Valley → home lab → ship — is for hire.</p>
+<div class="card-grid" style="margin-top:1rem">
+<article class="card reveal"><span class="tag">Consulting</span><h3>AI consulting</h3><p>Matthew scopes your AI idea, Valley prototypes it in days, you get static-fast output you own. Process automation, AI visibility, custom demos.</p><div class="card-links"><a class="btn btn-small btn-primary" href="services.html">See services</a></div></article>
+<article class="card givegigs reveal"><span class="tag">GiveGigs gold</span><h3>Remote staffing, $900–$2,000/mo</h3><p>A trained remote seat on your team for the price of a job post. Sourced, vetted, and managed through GiveGigs, our sister brand.</p><div class="card-links"><a class="btn btn-small" href="services.html#staffing">Staffing details</a></div></article>
+<article class="card reveal"><span class="tag">Free</span><h3>Free AI Visibility Audit</h3><p>Find out what ChatGPT, Gemini, and search say about your business — and the three fixes that matter most. No pitch, just the report.</p><div class="card-links"><a class="btn btn-small" href="contact.html">Claim your audit</a></div></article>
 </div>
 </div></section>
 <hr class="neon-line">
 <section class="block"><div class="wrap">
-<h2>Live demos index</h2>
-<div class="card-grid">
-<article class="card"><span class="tag">Playable</span><h3>Neon reaction game</h3><p>Wait for green, then strike. Best time is tracked for the session.</p><div class="card-links"><a class="btn btn-small" href="game.html">Play now</a></div></article>
-<article class="card"><span class="tag">Gallery</span><h3>Demo gallery</h3><p>Filterable cards: counters, cards, workflow stepper, forms, and theme tools.</p><div class="card-links"><a class="btn btn-small" href="demos.html">Open gallery</a></div></article>
-<article class="card"><span class="tag">Learn</span><h3>Prompt techniques</h3><p>Copy-paste prompt patterns Valley actually uses: constraints, examples, and checks.</p><div class="card-links"><a class="btn btn-small" href="prompts.html">Study prompts</a></div></article>
+<span class="hero-kicker reveal">Taste it first</span>
+<h2 class="reveal">Six demos, zero installs</h2>
+<p class="muted reveal">Every demo runs on classic scripts with zero network calls. Play one in 30 seconds.</p>
+<div class="card-grid" style="margin-top:1rem">
+<article class="card reveal"><span class="tag">Build</span><h3>Prompt builder</h3><p>Pick a goal, tone, and constraints — get a copy-ready prompt Valley would actually use.</p><div class="card-links"><a class="btn btn-small" href="demos.html#demo-prompt">Try it</a></div></article>
+<article class="card reveal"><span class="tag">Play</span><h3>Reaction sprint</h3><p>Three levels, streaks, and best times saved in your browser. Green means go.</p><div class="card-links"><a class="btn btn-small" href="game.html">Play now</a></div></article>
+<article class="card reveal"><span class="tag">Build</span><h3>Theme playground</h3><p>Re-skin this entire site live by switching CSS variables. Break it fearlessly — Reset fixes all.</p><div class="card-links"><a class="btn btn-small" href="demos.html#demo-theme">Recolor</a></div></article>
+<article class="card reveal"><span class="tag">Play</span><h3>Typing sprint + Memory match</h3><p>30-second typing test with live WPM, plus an 8-pair neon memory game.</p><div class="card-links"><a class="btn btn-small" href="demos.html#demo-speed">Type &amp; match</a></div></article>
+<article class="card reveal"><span class="tag">Learn</span><h3>Workflow visualizer</h3><p>Watch the Matthew → Valley → Tailscale → Muse Code Spark loop run itself.</p><div class="card-links"><a class="btn btn-small" href="workflow.html">See how it ships</a></div></article>
+<article class="card reveal"><span class="tag">Learn</span><h3>Prompt techniques</h3><p>Copy-paste prompt patterns with one-click copy buttons. Steal them all.</p><div class="card-links"><a class="btn btn-small" href="prompts.html">Study prompts</a></div></article>
 </div>
 </div></section>
+<hr class="neon-line">
 <section class="block"><div class="wrap">
-<h2>Site stats</h2>
-<div class="stat-row">
-<div class="stat"><strong data-count="9">9</strong><span>content pages</span></div>
-<div class="stat"><strong data-count="14">14</strong><span>CSS files</span></div>
-<div class="stat"><strong data-count="11">11</strong><span>JS files</span></div>
-<div class="stat"><strong data-count="100">100</strong><span>percent static</span></div>
+<span class="hero-kicker reveal">Sister brands</span>
+<h2 class="reveal">GiveGigs + Games</h2>
+<div class="givegigs-band reveal">
+<p><b>GiveGigs</b> connects local gigs with local talent — and staffs remote seats at $900–$2,000/mo. Honest stats: this directory is young and growing; client counts below are placeholders until the first cohort lands. <span class="placeholder-note">placeholder — real numbers coming</span></p>
 </div>
-<p class="muted" style="margin-top:1rem">Counts animate with plain JavaScript. Disable motion and they appear instantly.</p>
+<div class="card-grid" style="margin-top:1rem">
+<article class="card givegigs reveal"><span class="tag">GiveGigs gold</span><h3>Local gigs, local talent</h3><p>Neighbors hiring neighbors. Browse the board, post a gig, get to work. <span class="placeholder-note">testimonials wanted</span></p><div class="card-links"><a class="btn btn-small" href="services.html#givegigs">How GiveGigs works</a></div></article>
+<article class="card reveal"><span class="tag">Playable</span><h3>DIE TRYING arcade</h3><p>Reaction sprint, typing sprint, memory match — honest arcade stats: your best times live in <i>your</i> browser only. Nothing leaves your device.</p><div class="card-links"><a class="btn btn-small btn-primary" href="game.html">Enter arcade</a></div></article>
+</div>
+</div></section>
+<hr class="neon-line">
+<section class="block" id="event"><div class="wrap">
+<span class="hero-kicker reveal">Event mode</span>
+<h2 class="reveal">Made for you in 5 minutes</h2>
+<p class="muted reveal">Meet Matthew at an event. He asks your name, your business, and three ideas — then builds your page live while you watch. That is the whole trick.</p>
+<div class="grid-3" style="margin-top:1rem">
+<div class="panel glass reveal"><h3>1. Ask (1 min)</h3><p>Name, business, one thing customers should know. Three rough idea seeds is plenty.</p></div>
+<div class="panel glass reveal"><h3>2. Generate (2 min)</h3><p>One command builds the page and lists it in the <a href="people/index.html">people gallery</a>. You watch every keystroke.</p></div>
+<div class="panel glass reveal"><h3>3. Show &amp; share (2 min)</h3><p>Your page opens on the big screen. Hit “Claim this page” — it emails <a href="mailto:matt@mattyjacks.com">matt@mattyjacks.com</a> together.</p></div>
+</div>
+<p class="reveal" style="margin-top:1rem"><a class="btn btn-primary" href="people/index.html">Browse the people gallery</a> <a class="btn" href="contact.html">Get one made for you</a></p>
+<h3 class="reveal" style="margin-top:1.5rem">Template previews</h3>
+<div class="grid-3" style="margin-top:0.75rem">
+<div class="panel reveal"><h3>Person page</h3><p class="muted">“Made for Ada” — hero, 3 ideas, claim-by-email.</p><pre>templates/person-page.html
+{{NAME}} {{BUSINESS}}
+{{IDEA1}} {{IDEA2}} {{IDEA3}}</pre><p><a class="btn btn-small" href="templates/person-page.html">View skeleton</a></p></div>
+<div class="panel reveal"><h3>Business page</h3><p class="muted">“Made for Valley Café” — owner, offers, events.</p><pre>templates/business-page.html
+{{BUSINESS}} {{OWNER}}
+{{IDEA1}} {{IDEA2}} {{IDEA3}}</pre><p><a class="btn btn-small" href="templates/business-page.html">View skeleton</a></p></div>
+<div class="panel reveal"><h3>Event page</h3><p class="muted">“Made for Maker Night” — venue, lineup, stickers.</p><pre>templates/event-page.html
+{{EVENT}} {{VENUE}}
+{{IDEA1}} {{IDEA2}} {{IDEA3}}</pre><p><a class="btn btn-small" href="templates/event-page.html">View skeleton</a></p></div>
+</div>
+</div></section>
+<hr class="neon-line">
+<section class="block"><div class="wrap">
+<span class="hero-kicker reveal">Straight answers</span>
+<h2 class="reveal">Questions Valley hears a lot</h2>
+<div class="faq reveal">
+<div class="faq-item"><button class="faq-q" type="button">What does Matthew actually sell?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a" hidden><p>Three things: AI consulting (scoping + prototypes), remote staffing seats at $900–$2,000/mo through GiveGigs, and a free AI Visibility Audit that shows what AI models say about your business. See <a href="services.html">services</a>.</p></div></div>
+<div class="faq-item"><button class="faq-q" type="button">Is this site really AI-made?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a" hidden><p>Yes. Valley (Matthew's AI concierge) drafts every page; Matthew directs and approves. The full loop is on the <a href="workflow.html">workflow page</a>: Matthew → Valley → Tailscale SSH → Muse Code Spark → this site.</p></div></div>
+<div class="faq-item"><button class="faq-q" type="button">Does the site track me?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a" hidden><p>No. Zero analytics, zero CDNs, zero network calls. Game best-times live in your browser's localStorage and never leave your device. See the <a href="privacy.html">privacy notice</a>.</p></div></div>
+<div class="faq-item"><button class="faq-q" type="button">Can I get a page made live?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a" hidden><p>That is event mode: find Matthew at an event and he builds it in 5 minutes, or <a href="contact.html">email matt@mattyjacks.com</a> and ask. Finished pages land in the <a href="people/index.html">people gallery</a>.</p></div></div>
+<div class="faq-item"><button class="faq-q" type="button">What does it cost to start?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a" hidden><p>The AI Visibility Audit is free. Staffing seats run $900–$2,000/mo. Consulting is scoped per project — <a href="contact.html">ask for a quote</a>.</p></div></div>
+</div>
+</div></section>
+<hr class="neon-line">
+<section class="block"><div class="wrap">
+<h2 class="reveal">Kind words <span class="placeholder-note">placeholders — real quotes wanted</span></h2>
+<div class="card-grid" style="margin-top:1rem">
+<article class="card reveal"><p>“Valley built our page while we watched. Customers mention it every week.”</p><p class="muted">— Placeholder Owner, Placeholder Bakery <span class="placeholder-note">sample</span></p></article>
+<article class="card reveal"><p>“The audit showed us what ChatGPT said about our shop. We fixed it in a weekend.”</p><p class="muted">— Placeholder Manager, Placeholder Café <span class="placeholder-note">sample</span></p></article>
+<article class="card reveal"><p>“Our remote seat paid for itself in the first month. Hiring took days, not months.”</p><p class="muted">— Placeholder Founder, Placeholder Startup <span class="placeholder-note">sample</span></p></article>
+</div>
+<p class="muted reveal">Got a real story? <a href="contact.html">Send it to Matthew</a> and it lands here.</p>
 </div></section>
 </main>
 <footer class="site-footer">
@@ -99,8 +177,10 @@
 <li><a href="game.html">Game</a></li>
 <li><a href="prompts.html">Prompts</a></li>
 <li><a href="workflow.html">Workflow</a></li>
+<li><a href="services.html">Services</a></li>
 <li><a href="about.html">About</a></li>
 <li><a href="contact.html">Contact</a></li>
+<li><a href="people/index.html">People</a></li>
 </ul>
 </div>
 <div>
@@ -127,5 +207,13 @@
 <script src="js/scroll.js"></script>
 <script src="js/footer-year.js"></script>
 <script src="js/accessibility.js"></script>
+<script src="js/galaxy.js"></script>
+<script src="js/typing.js"></script>
+<script src="js/prompt-builder.js"></script>
+<script src="js/theme-playground.js"></script>
+<script src="js/speed.js"></script>
+<script src="js/memory.js"></script>
+<script src="js/reveal.js"></script>
+<script src="js/faq.js"></script>
 </body>
 </html>

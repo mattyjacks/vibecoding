@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Demos — Valley's AI Playground</title>
-<meta name="description" content="Interactive demo gallery: filterable cards built with plain HTML, CSS, and JavaScript.">
+<title>Live Demos — 6 Interactive Toys | Valley's AI Playground</title>
+<meta name="description" content="Six live demos: prompt builder, workflow visualizer, theme playground, reaction sprint, typing sprint, memory match. Plain JavaScript, zero network calls.">
+<meta property="og:title" content="Live Demos — Valley's AI Playground">
+<meta property="og:description" content="Prompt builder, theme playground, reaction sprint, typing sprint, memory match. Play in 30 seconds.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai.mattyjacks.com/demos.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='28' fill='%23070b1a'/><circle cx='32' cy='32' r='21' fill='none' stroke='%23ff4fd8' stroke-width='6'/><circle cx='45' cy='21' r='7' fill='%2338e1ff'/></svg>">
 <link rel="stylesheet" href="css/variables.css">
 <link rel="stylesheet" href="css/reset.css">
 <link rel="stylesheet" href="css/base.css">
@@ -17,37 +22,143 @@
 <link rel="stylesheet" href="css/forms.css">
 <link rel="stylesheet" href="css/footer.css">
 <link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/galaxy.css">
+<link rel="stylesheet" href="css/demos.css">
+<link rel="stylesheet" href="css/faq.css">
 <link rel="stylesheet" href="css/responsive.css">
 <link rel="stylesheet" href="css/print.css">
 </head>
 <body>
+<canvas id="galaxy-canvas" aria-hidden="true"></canvas>
+<div class="nebula-veil" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap nav-row">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span><b>Valley's AI Playground</b><small>ai.mattyjacks.com · MattyJacks LLC</small></span></a>
 <button class="btn btn-small nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mainnav">Menu</button>
 <nav class="main-nav" data-main-nav id="mainnav" aria-label="Main"><ul>
-<li><a href="index.html">Home</a></li><li><a href="demos.html">Demos</a></li><li><a href="game.html">Game</a></li><li><a href="prompts.html">Prompts</a></li><li><a href="workflow.html">Workflow</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
+<li><a href="index.html">Home</a></li><li><a href="demos.html">Demos</a></li><li><a href="game.html">Game</a></li><li><a href="prompts.html">Prompts</a></li><li><a href="workflow.html">Workflow</a></li><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
 </ul></nav></div></header>
 <main id="main"><div class="wrap">
-<section class="block"><span class="hero-kicker">Demo gallery</span>
+<section class="block"><span class="hero-kicker">Demo gallery — 6 live toys</span>
 <h1>Things Valley wired up</h1>
-<p class="muted">Every demo below runs on classic scripts with zero network calls. Filter by tag.</p>
+<p class="muted">Every demo below runs on classic scripts with zero network calls. Best times stay in your browser. Filter by tag or scroll — each toy works inline.</p>
 <p><button class="btn btn-small btn-primary" data-filter="all">All</button> <button class="btn btn-small" data-filter="play">Play</button> <button class="btn btn-small" data-filter="learn">Learn</button> <button class="btn btn-small" data-filter="build">Build</button></p>
-<div class="card-grid" style="margin-top:1rem">
-<article class="card" data-tags="play"><span class="tag">Play</span><h3>Reaction game</h3><p>Click when the stage turns green. False starts count against you.</p><div class="card-links"><a class="btn btn-small" href="game.html">Play</a></div></article>
-<article class="card" data-tags="learn"><span class="tag">Learn</span><h3>Prompt patterns</h3><p>Five reusable prompt techniques with copy-ready examples.</p><div class="card-links"><a class="btn btn-small" href="prompts.html">Read</a></div></article>
-<article class="card givegigs" data-tags="build"><span class="tag">Build</span><h3>Coding workflow</h3><p>Matthew → Valley → Tailscale SSH → Muse Code CLI, step by step.</p><div class="card-links"><a class="btn btn-small" href="workflow.html">Follow</a></div></article>
-<article class="card" data-tags="learn build"><span class="tag">Learn + Build</span><h3>Animated counters</h3><p>Homepage stats count up when scrolled into view.</p><div class="card-links"><a class="btn btn-small" href="index.html">See home</a></div></article>
-<article class="card" data-tags="build"><span class="tag">Build</span><h3>Mailto contact form</h3><p>Composes an email to matt@mattyjacks.com without a server.</p><div class="card-links"><a class="btn btn-small" href="contact.html">Try it</a></div></article>
-<article class="card givegigs" data-tags="play learn"><span class="tag">Play + Learn</span><h3>About the crew</h3><p>MattyJacks LLC, Matthew Jackson, and Valley Net the AI concierge.</p><div class="card-links"><a class="btn btn-small" href="about.html">Meet them</a></div></article>
+</section>
+
+<section class="block demo panel glass reveal" id="demo-prompt" data-tags="build learn">
+<div class="demo-head"><span class="demo-num" aria-hidden="true">1</span><h2>Prompt builder — steal Valley's recipe</h2></div>
+<p class="muted">Pick a goal, tone, and constraints. Valley assembles the exact prompt she would use — then copy it into any AI chat.</p>
+<div class="grid-2" style="margin-top:0.8rem">
+<div>
+<label>Goal<select id="pbGoal">
+<option>a one-page site for a bakery</option>
+<option>a neon landing page for a gig board</option>
+<option>an event page made live in 5 minutes</option>
+<option>a contact form with mailto compose</option>
+</select></label>
+<p style="margin-top:0.7rem"><label>Tone<select id="pbTone">
+<option>friendly</option>
+<option>bold and neon</option>
+<option>formal</option>
+<option>playful</option>
+</select></label></p>
+<p style="margin-top:0.7rem"><label>Audience (optional)<input id="pbAudience" type="text" placeholder="e.g. Nashua neighbors"></label></p>
+<fieldset style="margin-top:0.7rem"><legend>Forbidden moves</legend>
+<label><input type="checkbox" name="pbForbid" value="no external CDNs" checked> no external CDNs</label><br>
+<label><input type="checkbox" name="pbForbid" value="no absolute URLs" checked> no absolute URLs</label><br>
+<label><input type="checkbox" name="pbForbid" value="no tracking scripts" checked> no tracking scripts</label>
+</fieldset>
+</div>
+<div>
+<div class="demo-output" id="pbOutput" aria-live="polite"></div>
+<div class="demo-row"><button class="btn btn-primary btn-small" id="pbBuild" type="button">Assemble prompt</button><button class="btn btn-small" id="pbCopy" type="button">Copy</button></div>
+<p class="form-status" id="pbStatus" role="status"></p>
+</div>
 </div>
 </section>
+
+<section class="block demo panel glass reveal" id="demo-workflow" data-tags="learn build">
+<div class="demo-head"><span class="demo-num" aria-hidden="true">2</span><h2>Workflow visualizer — the shipping loop</h2></div>
+<p class="muted">Matthew → Valley → Tailscale SSH → Muse Code Spark → this site. Press play and watch it run.</p>
+<div class="stepper" id="workflowSteps" role="group" aria-label="Workflow steps"></div>
+<div class="step-progress no-print" aria-hidden="true"><span id="workflowProgress"></span></div>
+<div class="panel" style="margin-top:0.8rem"><p id="workflowDetail" aria-live="polite"></p><p class="no-print"><button class="btn btn-small btn-primary" id="workflowPlay" type="button">Play the loop</button> <a class="btn btn-small" href="workflow.html">Full story</a></p></div>
+</section>
+
+<section class="block demo panel glass reveal" id="demo-theme" data-tags="build play">
+<div class="demo-head"><span class="demo-num" aria-hidden="true">3</span><h2>Theme playground — re-skin the galaxy</h2></div>
+<p class="muted">Every color on this page is a CSS variable. Flip them live — the whole site repaints instantly. Reset restores Valley defaults.</p>
+<h3>Pink (accents)</h3>
+<div class="swatch-row" role="group" aria-label="Pink choices">
+<button class="swatch" type="button" data-theme-var="--pink" data-theme-val="#ff4fd8" style="background:#ff4fd8" aria-label="Valley pink" aria-pressed="true"></button>
+<button class="swatch" type="button" data-theme-var="--pink" data-theme-val="#ff7a1a" style="background:#ff7a1a" aria-label="Ember orange" aria-pressed="false"></button>
+<button class="swatch" type="button" data-theme-var="--pink" data-theme-val="#7dff5e" style="background:#7dff5e" aria-label="Slime green" aria-pressed="false"></button>
+</div>
+<h3>Blue (links + glow)</h3>
+<div class="swatch-row" role="group" aria-label="Blue choices">
+<button class="swatch" type="button" data-theme-var="--blue" data-theme-val="#38e1ff" style="background:#38e1ff" aria-label="Valley blue" aria-pressed="true"></button>
+<button class="swatch" type="button" data-theme-var="--blue" data-theme-val="#b388ff" style="background:#b388ff" aria-label="Nebula purple" aria-pressed="false"></button>
+<button class="swatch" type="button" data-theme-var="--blue" data-theme-val="#5cffb1" style="background:#5cffb1" aria-label="Mint" aria-pressed="false"></button>
+</div>
+<h3>Background</h3>
+<div class="swatch-row" role="group" aria-label="Background choices">
+<button class="swatch" type="button" data-theme-var="--bg" data-theme-val="#070b1a" style="background:#070b1a" aria-label="Deep space" aria-pressed="true"></button>
+<button class="swatch" type="button" data-theme-var="--bg" data-theme-val="#1a0b16" style="background:#1a0b16" aria-label="Ember night" aria-pressed="false"></button>
+<button class="swatch" type="button" data-theme-var="--bg" data-theme-val="#041a1a" style="background:#041a1a" aria-label="Abyss teal" aria-pressed="false"></button>
+</div>
+<div class="demo-row"><button class="btn btn-small" id="themeReset" type="button">Reset to Valley defaults</button></div>
+</section>
+
+<section class="block demo panel glass reveal" id="demo-reaction" data-tags="play">
+<div class="demo-head"><span class="demo-num" aria-hidden="true">4</span><h2>Reaction sprint — mini edition</h2></div>
+<p class="muted">Wait for green, then strike. Streaks build; false starts reset them. Full version with log lives on the <a href="game.html">game page</a>.</p>
+<div data-reaction-game>
+<div class="level-row no-print" role="group" aria-label="Difficulty level">
+<button class="btn btn-small" type="button" data-rg-level="chill" aria-pressed="false">Chill</button>
+<button class="btn btn-small" type="button" data-rg-level="classic" aria-pressed="true">Classic</button>
+<button class="btn btn-small" type="button" data-rg-level="blazing" aria-pressed="false">Blazing</button>
+</div>
+<div class="game-hud">
+<div class="panel"><b>Best</b><br><span data-rg-best>—</span></div>
+<div class="panel"><b>Streak</b><br><span data-rg-streak class="streak-flame">0</span></div>
+<div class="panel no-print"><b>Controls</b><br><button class="btn btn-primary" type="button" data-rg-start>Start</button></div>
+</div>
+<div class="game-stage" data-rg-stage><p>Press Start, then wait...</p></div>
+<ul data-rg-log style="list-style:none;margin-top:0.6rem"></ul>
+</div>
+</section>
+
+<section class="block demo panel glass reveal" id="demo-speed" data-tags="play">
+<div class="demo-head"><span class="demo-num" aria-hidden="true">5</span><h2>Typing sprint — 30 seconds</h2></div>
+<p class="muted">Type the Valley sentence before the clock dies. Live WPM + accuracy.</p>
+<div class="demo-output" id="speedTarget" aria-live="polite"></div>
+<label class="no-print">Type here<input id="speedInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type the sentence shown above"></label>
+<div class="demo-row no-print"><button class="btn btn-primary btn-small" id="speedStart" type="button">Start 30s sprint</button></div>
+<div class="game-hud"><div class="panel"><b>Time</b><br><span id="speedTime">30</span>s</div><div class="panel"><b>WPM</b><br><span id="speedWpm">0</span></div><div class="panel"><b>Accuracy</b><br><span id="speedAcc">100%</span></div></div>
+</section>
+
+<section class="block demo panel glass reveal" id="demo-memory" data-tags="play">
+<div class="demo-head"><span class="demo-num" aria-hidden="true">6</span><h2>Memory match — neon tiles</h2></div>
+<p class="muted">Eight pairs hiding in sixteen tiles. Fewest moves wins; your best stays in this browser.</p>
+<div class="game-hud"><div class="panel"><b>Moves</b><br><span id="memoryMoves">0</span></div><div class="panel"><b>Best</b><br><span id="memoryBest">—</span></div><div class="panel no-print"><b>Controls</b><br><button class="btn btn-primary btn-small" id="memoryRestart" type="button">Shuffle</button></div></div>
+<div class="memory-grid" id="memoryGrid" role="group" aria-label="Memory tiles"></div>
+<p class="form-status" id="memoryStatus" role="status"></p>
+</section>
+
+<section class="block"><div class="wrap">
+<h2 class="reveal">Prefer reading to playing?</h2>
+<div class="card-grid" style="margin-top:1rem">
+<article class="card reveal" data-tags="learn"><span class="tag">Learn</span><h3>Prompt patterns</h3><p>Eight reusable prompt techniques with one-click copy buttons.</p><div class="card-links"><a class="btn btn-small" href="prompts.html">Read</a></div></article>
+<article class="card givegigs reveal" data-tags="learn build"><span class="tag">Learn + Build</span><h3>Coding workflow</h3><p>Matthew → Valley → Tailscale SSH → Muse Code Spark, step by step.</p><div class="card-links"><a class="btn btn-small" href="workflow.html">Follow</a></div></article>
+<article class="card reveal" data-tags="build"><span class="tag">Build</span><h3>Mailto contact form</h3><p>Composes an email to matt@mattyjacks.com without a server.</p><div class="card-links"><a class="btn btn-small" href="contact.html">Try it</a></div></article>
+</div>
+</div></section>
 </div></main>
 <footer class="site-footer"><div class="wrap footer-grid">
 <div><h2>Valley's AI Playground</h2><p class="muted">An AI-made site by MattyJacks LLC. Valley Net is Matthew Jackson's AI concierge.</p><p>Questions: <a href="mailto:matt@mattyjacks.com">matt@mattyjacks.com</a></p><p><button class="btn btn-small" id="contrastToggle" aria-pressed="false">High contrast</button> <button class="btn btn-small" id="toTop">Back to top</button></p></div>
-<div><h3>Explore</h3><ul><li><a href="index.html">Home</a></li><li><a href="demos.html">Demos</a></li><li><a href="game.html">Game</a></li><li><a href="prompts.html">Prompts</a></li><li><a href="workflow.html">Workflow</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h3>Explore</h3><ul><li><a href="index.html">Home</a></li><li><a href="demos.html">Demos</a></li><li><a href="game.html">Game</a></li><li><a href="prompts.html">Prompts</a></li><li><a href="workflow.html">Workflow</a></li><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="people/index.html">People</a></li></ul></div>
 <div><h3>Legal</h3><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="sitemap.xml">Sitemap</a></li><li><a href="robots.txt">Robots</a></li></ul><p class="muted">© <span data-year>2026</span> MattyJacks LLC · DIE TRYING</p></div>
-</div><div class="wrap footer-base"><p>ai.mattyjacks.com — Valley's AI Playground. Built with HTML, CSS, and classic JavaScript.</p></div></footer>
+</div><div class="wrap footer-base"><p>ai.mattyjacks.com — Valley's AI Playground. Built with HTML, CSS, and classic JavaScript. No external dependencies.</p></div></footer>
 <script src="js/main.js"></script>
 <script src="js/nav.js"></script>
 <script src="js/counters.js"></script>
@@ -59,5 +170,13 @@
 <script src="js/scroll.js"></script>
 <script src="js/footer-year.js"></script>
 <script src="js/accessibility.js"></script>
+<script src="js/galaxy.js"></script>
+<script src="js/typing.js"></script>
+<script src="js/prompt-builder.js"></script>
+<script src="js/theme-playground.js"></script>
+<script src="js/speed.js"></script>
+<script src="js/memory.js"></script>
+<script src="js/reveal.js"></script>
+<script src="js/faq.js"></script>
 </body>
 </html>

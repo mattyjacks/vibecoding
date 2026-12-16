@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prompt Engineering — Valley's AI Playground</title>
-<meta name="description" content="Prompt-engineering techniques Valley uses: constraints, examples, steps, checks, and personas.">
+<title>Prompt Engineering — 8 Techniques with Copy Buttons | Valley's AI Playground</title>
+<meta name="description" content="Eight prompt-engineering techniques Valley uses, each with a one-click copy button. Constraints, examples, checklists, roles, negatives, budgets, formats, and loops.">
+<meta property="og:title" content="Prompt Engineering — Valley's AI Playground">
+<meta property="og:description" content="Eight copy-paste prompt patterns Valley actually uses.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai.mattyjacks.com/prompts.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='28' fill='%23070b1a'/><circle cx='32' cy='32' r='21' fill='none' stroke='%23ff4fd8' stroke-width='6'/><circle cx='45' cy='21' r='7' fill='%2338e1ff'/></svg>">
 <link rel="stylesheet" href="css/variables.css">
 <link rel="stylesheet" href="css/reset.css">
 <link rel="stylesheet" href="css/base.css">
@@ -17,35 +22,44 @@
 <link rel="stylesheet" href="css/forms.css">
 <link rel="stylesheet" href="css/footer.css">
 <link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/galaxy.css">
+<link rel="stylesheet" href="css/demos.css">
+<link rel="stylesheet" href="css/faq.css">
 <link rel="stylesheet" href="css/responsive.css">
 <link rel="stylesheet" href="css/print.css">
 </head>
 <body>
+<canvas id="galaxy-canvas" aria-hidden="true"></canvas>
+<div class="nebula-veil" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap nav-row">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span><b>Valley's AI Playground</b><small>ai.mattyjacks.com · MattyJacks LLC</small></span></a>
 <button class="btn btn-small nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mainnav">Menu</button>
 <nav class="main-nav" data-main-nav id="mainnav" aria-label="Main"><ul>
-<li><a href="index.html">Home</a></li><li><a href="demos.html">Demos</a></li><li><a href="game.html">Game</a></li><li><a href="prompts.html">Prompts</a></li><li><a href="workflow.html">Workflow</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
+<li><a href="index.html">Home</a></li><li><a href="demos.html">Demos</a></li><li><a href="game.html">Game</a></li><li><a href="prompts.html">Prompts</a></li><li><a href="workflow.html">Workflow</a></li><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
 </ul></nav></div></header>
 <main id="main"><div class="wrap">
-<section class="block"><span class="hero-kicker">Prompt lab</span>
+<section class="block"><span class="hero-kicker">Prompt lab — 8 patterns</span>
 <h1>Prompt-engineering techniques</h1>
-<p class="muted">Five patterns Valley leans on when Matthew hands her a goal. Steal them.</p>
-<div class="grid-2">
-<div class="panel"><h2>1. Constrain the shape</h2><p>Say the files, the stack, and the forbidden moves.</p><pre>Build only inside ai1/. Plain HTML + CSS + JS. No CDNs. Relative paths only.</pre></div>
-<div class="panel"><h2>2. Show one example</h2><p>One good example beats three vague adjectives.</p><pre>Footer must read: Questions: matt@mattyjacks.com — like this page's footer.</pre></div>
-<div class="panel"><h2>3. Demand a checklist</h2><p>Ask the model to verify its own work before it answers.</p><pre>Before finishing, check: every link resolves, every CSS/JS ref loads, no absolute URLs.</pre></div>
-<div class="panel"><h2>4. Split roles</h2><p>Give the AI a job title and a reviewer.</p><pre>You are Valley, Matthew's AI concierge. Draft the page; list what Matthew must approve.</pre></div>
+<p class="muted">Eight patterns Valley leans on when Matthew hands her a goal. Each has a one-click copy button — or build your own in the <a href="demos.html#demo-prompt">prompt builder demo</a>.</p>
+<div class="grid-2" style="margin-top:1rem">
+<div class="panel glass reveal"><h2>1. Constrain the shape</h2><p>Say the files, the stack, and the forbidden moves.</p><pre id="px1">Build only inside ai1/. Plain HTML + CSS + JS. No CDNs. Relative paths only.</pre><p><button class="btn btn-small" type="button" data-copy-target="#px1">Copy</button></p></div>
+<div class="panel glass reveal"><h2>2. Show one example</h2><p>One good example beats three vague adjectives.</p><pre id="px2">Footer must read: Questions: matt@mattyjacks.com — like this page's footer.</pre><p><button class="btn btn-small" type="button" data-copy-target="#px2">Copy</button></p></div>
+<div class="panel glass reveal"><h2>3. Demand a checklist</h2><p>Ask the model to verify its own work before it answers.</p><pre id="px3">Before finishing, check: every link resolves, every CSS/JS ref loads, no absolute URLs.</pre><p><button class="btn btn-small" type="button" data-copy-target="#px3">Copy</button></p></div>
+<div class="panel glass reveal"><h2>4. Split roles</h2><p>Give the AI a job title and a reviewer.</p><pre id="px4">You are Valley, Matthew's AI concierge. Draft the page; list what Matthew must approve.</pre><p><button class="btn btn-small" type="button" data-copy-target="#px4">Copy</button></p></div>
+<div class="panel glass reveal"><h2>5. Ask for the negative</h2><p>Request what it did not do, so gaps stay visible.</p><pre id="px5">End with: files created, lines added, and anything you left unverified.</pre><p><button class="btn btn-small" type="button" data-copy-target="#px5">Copy</button></p></div>
+<div class="panel glass reveal"><h2>6. Set a budget</h2><p>Cap the shape of the answer, not just its topic.</p><pre id="px6">Answer in under 150 words: the change, the files touched, and one risk. Nothing else.</pre><p><button class="btn btn-small" type="button" data-copy-target="#px6">Copy</button></p></div>
+<div class="panel glass reveal"><h2>7. Fix the format</h2><p>Name the exact output contract, including failure modes.</p><pre id="px7">Return a table with columns: file, change, verified-by. Mark unverified rows honestly.</pre><p><button class="btn btn-small" type="button" data-copy-target="#px7">Copy</button></p></div>
+<div class="panel glass reveal"><h2>8. Loop it</h2><p>Turn one answer into a repeatable event-mode machine.</p><pre id="px8">Turn this page into a 5-minute template: placeholders, a generator script, and a gallery entry.</pre><p><button class="btn btn-small" type="button" data-copy-target="#px8">Copy</button></p></div>
 </div>
-<div class="panel" style="margin-top:1rem"><h2>5. Ask for the negative</h2><p>Request what it did not do, so gaps stay visible.</p><pre>End with: files created, lines added, and anything you left unverified.</pre></div>
+<div class="givegigs-band reveal" style="margin-top:1.25rem"><p><b>Valley's rule of thumb:</b> constraints + one example + a verification checklist beats a three-paragraph wish. Try the combo in the <a href="demos.html#demo-prompt">prompt builder</a>.</p></div>
 </section>
 </div></main>
 <footer class="site-footer"><div class="wrap footer-grid">
 <div><h2>Valley's AI Playground</h2><p class="muted">An AI-made site by MattyJacks LLC. Valley Net is Matthew Jackson's AI concierge.</p><p>Questions: <a href="mailto:matt@mattyjacks.com">matt@mattyjacks.com</a></p><p><button class="btn btn-small" id="contrastToggle" aria-pressed="false">High contrast</button> <button class="btn btn-small" id="toTop">Back to top</button></p></div>
-<div><h3>Explore</h3><ul><li><a href="index.html">Home</a></li><li><a href="demos.html">Demos</a></li><li><a href="game.html">Game</a></li><li><a href="prompts.html">Prompts</a></li><li><a href="workflow.html">Workflow</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h3>Explore</h3><ul><li><a href="index.html">Home</a></li><li><a href="demos.html">Demos</a></li><li><a href="game.html">Game</a></li><li><a href="prompts.html">Prompts</a></li><li><a href="workflow.html">Workflow</a></li><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="people/index.html">People</a></li></ul></div>
 <div><h3>Legal</h3><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="sitemap.xml">Sitemap</a></li><li><a href="robots.txt">Robots</a></li></ul><p class="muted">© <span data-year>2026</span> MattyJacks LLC · DIE TRYING</p></div>
-</div><div class="wrap footer-base"><p>ai.mattyjacks.com — Valley's AI Playground. Built with HTML, CSS, and classic JavaScript.</p></div></footer>
+</div><div class="wrap footer-base"><p>ai.mattyjacks.com — Valley's AI Playground. Built with HTML, CSS, and classic JavaScript. No external dependencies.</p></div></footer>
 <script src="js/main.js"></script>
 <script src="js/nav.js"></script>
 <script src="js/counters.js"></script>
@@ -57,5 +71,14 @@
 <script src="js/scroll.js"></script>
 <script src="js/footer-year.js"></script>
 <script src="js/accessibility.js"></script>
+<script src="js/galaxy.js"></script>
+<script src="js/typing.js"></script>
+<script src="js/prompt-builder.js"></script>
+<script src="js/theme-playground.js"></script>
+<script src="js/speed.js"></script>
+<script src="js/memory.js"></script>
+<script src="js/reveal.js"></script>
+<script src="js/faq.js"></script>
+<script src="js/copy.js"></script>
 </body>
 </html>

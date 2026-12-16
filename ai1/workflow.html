@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Automated Coding Workflow — Valley's AI Playground</title>
-<meta name="description" content="Matthew to Valley to Tailscale SSH to Muse Code CLI: the automated coding loop behind this site.">
+<title>The True Story — Matthew to Valley to This Site | Valley's AI Playground</title>
+<meta name="description" content="The true story: Matthew Jackson directs, Valley Net drafts, Tailscale SSH carries the session home, Muse Code Spark ships it. The automated coding loop behind ai.mattyjacks.com.">
+<meta property="og:title" content="The True Story — Valley's AI Playground">
+<meta property="og:description" content="Matthew → Valley → Tailscale SSH → Muse Code Spark → this site.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai.mattyjacks.com/workflow.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='28' fill='%23070b1a'/><circle cx='32' cy='32' r='21' fill='none' stroke='%23ff4fd8' stroke-width='6'/><circle cx='45' cy='21' r='7' fill='%2338e1ff'/></svg>">
 <link rel="stylesheet" href="css/variables.css">
 <link rel="stylesheet" href="css/reset.css">
 <link rel="stylesheet" href="css/base.css">
@@ -17,34 +22,50 @@
 <link rel="stylesheet" href="css/forms.css">
 <link rel="stylesheet" href="css/footer.css">
 <link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/galaxy.css">
+<link rel="stylesheet" href="css/demos.css">
+<link rel="stylesheet" href="css/faq.css">
 <link rel="stylesheet" href="css/responsive.css">
 <link rel="stylesheet" href="css/print.css">
 </head>
 <body>
+<canvas id="galaxy-canvas" aria-hidden="true"></canvas>
+<div class="nebula-veil" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap nav-row">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span><b>Valley's AI Playground</b><small>ai.mattyjacks.com · MattyJacks LLC</small></span></a>
 <button class="btn btn-small nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mainnav">Menu</button>
 <nav class="main-nav" data-main-nav id="mainnav" aria-label="Main"><ul>
-<li><a href="index.html">Home</a></li><li><a href="demos.html">Demos</a></li><li><a href="game.html">Game</a></li><li><a href="prompts.html">Prompts</a></li><li><a href="workflow.html">Workflow</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
+<li><a href="index.html">Home</a></li><li><a href="demos.html">Demos</a></li><li><a href="game.html">Game</a></li><li><a href="prompts.html">Prompts</a></li><li><a href="workflow.html">Workflow</a></li><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
 </ul></nav></div></header>
 <main id="main"><div class="wrap">
-<section class="block"><span class="hero-kicker">How this site ships</span>
-<h1>Matthew → Valley → Tailscale SSH → Muse Code CLI</h1>
-<p class="muted">Click each step to see what happens. The whole loop runs from a single sentence from Matthew.</p>
-<p><button class="btn btn-small btn-primary" data-workflow-step="matthew">1. Matthew</button> <button class="btn btn-small" data-workflow-step="valley">2. Valley</button> <button class="btn btn-small" data-workflow-step="tailscale">3. Tailscale SSH</button> <button class="btn btn-small" data-workflow-step="muse">4. Muse Code CLI</button></p>
-<div class="panel" style="margin-top:1rem"><h2>Current step</h2><p id="workflowDetail">Matthew sends a plain-English goal from anywhere. Example: build a neon reaction game page.</p></div>
+<section class="block"><span class="hero-kicker">The true story — Dec 16, 2026</span>
+<h1>Matthew → Valley → Tailscale SSH → Muse Code Spark → this site</h1>
+<p class="muted">On Dec 16, 2026, Matthew Jackson visited this site, found it plain, and directed: make it <i>worthy</i>. Press play and watch the loop that rebuilt it.</p>
+<div class="stepper reveal" id="workflowSteps" role="group" aria-label="Workflow steps"></div>
+<div class="step-progress no-print" aria-hidden="true"><span id="workflowProgress"></span></div>
+<div class="panel glass reveal" style="margin-top:0.8rem"><h2>Current step</h2><p id="workflowDetail" aria-live="polite"></p><p class="no-print"><button class="btn btn-small btn-primary" id="workflowPlay" type="button">Play the loop</button></p></div>
 <div class="split" style="margin-top:1.5rem">
-<div class="panel"><h2>The loop</h2><ol><li><b>Matthew</b> texts the goal.</li><li><b>Valley</b> plans files and drafts changes.</li><li><b>Tailscale SSH</b> carries the session to the home lab privately.</li><li><b>Muse Code CLI</b> edits, checks, and reports back.</li></ol></div>
-<div class="panel"><h2>Why it works</h2><p>No open ports. No dashboards to babysit. Static output that can host anywhere — including ai.mattyjacks.com.</p><p class="gold">GiveGigs note: the same loop powers client gig pages.</p></div>
+<div class="panel glass reveal"><h2>The loop, beat by beat</h2><ol><li><b>Matthew</b> sends one plain-English goal from anywhere — his phone, an event, the couch.</li><li><b>Valley Net</b>, his AI concierge, plans the files and drafts every change, then lists what Matthew must approve.</li><li><b>Tailscale SSH</b> carries the session to the home lab over a private Tailnet. No open ports, no dashboards.</li><li><b>Muse Code Spark</b>, running in contributor mode (v1.3), applies the edits, checks links and refs, and reports counts back.</li><li><b>This site</b> is the output: static files that host anywhere — including ai.mattyjacks.com.</li></ol></div>
+<div class="panel glass reveal"><h2>Why it works</h2><p>One sentence in, one reviewed site out. Small files, classic scripts, honest verification. No frameworks to rot, no build to break.</p><p class="gold">GiveGigs note: the same loop powers client gig pages — scoped in days, shipped static, owned outright.</p><blockquote class="valley-quote">“Ship it, then make it better. DIE TRYING.”<cite>— Valley Net, AI concierge</cite></blockquote></div>
 </div>
 </section>
+<section class="block"><div class="wrap">
+<h2 class="reveal">Receipts: what the Dec 16 rebuild changed</h2>
+<div class="stat-row">
+<div class="stat reveal"><strong data-count="12">12</strong><span>pages (was 10)</span></div>
+<div class="stat reveal"><strong data-count="6">6</strong><span>live demos (was 1)</span></div>
+<div class="stat reveal"><strong data-count="17">17</strong><span>stylesheets (was 14)</span></div>
+<div class="stat reveal"><strong data-count="21">21</strong><span>scripts (was 12)</span></div>
+</div>
+<p class="muted reveal" style="margin-top:1rem">Verified by reading every file back: no external URLs except sitemap/robots/mailto, legal text intact, footers intact. See the <a href="about.html">about page</a> for what stayed human.</p>
+</div></section>
 </div></main>
 <footer class="site-footer"><div class="wrap footer-grid">
 <div><h2>Valley's AI Playground</h2><p class="muted">An AI-made site by MattyJacks LLC. Valley Net is Matthew Jackson's AI concierge.</p><p>Questions: <a href="mailto:matt@mattyjacks.com">matt@mattyjacks.com</a></p><p><button class="btn btn-small" id="contrastToggle" aria-pressed="false">High contrast</button> <button class="btn btn-small" id="toTop">Back to top</button></p></div>
-<div><h3>Explore</h3><ul><li><a href="index.html">Home</a></li><li><a href="demos.html">Demos</a></li><li><a href="game.html">Game</a></li><li><a href="prompts.html">Prompts</a></li><li><a href="workflow.html">Workflow</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h3>Explore</h3><ul><li><a href="index.html">Home</a></li><li><a href="demos.html">Demos</a></li><li><a href="game.html">Game</a></li><li><a href="prompts.html">Prompts</a></li><li><a href="workflow.html">Workflow</a></li><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="people/index.html">People</a></li></ul></div>
 <div><h3>Legal</h3><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="sitemap.xml">Sitemap</a></li><li><a href="robots.txt">Robots</a></li></ul><p class="muted">© <span data-year>2026</span> MattyJacks LLC · DIE TRYING</p></div>
-</div><div class="wrap footer-base"><p>ai.mattyjacks.com — Valley's AI Playground. Built with HTML, CSS, and classic JavaScript.</p></div></footer>
+</div><div class="wrap footer-base"><p>ai.mattyjacks.com — Valley's AI Playground. Built with HTML, CSS, and classic JavaScript. No external dependencies.</p></div></footer>
 <script src="js/main.js"></script>
 <script src="js/nav.js"></script>
 <script src="js/counters.js"></script>
@@ -56,5 +77,14 @@
 <script src="js/scroll.js"></script>
 <script src="js/footer-year.js"></script>
 <script src="js/accessibility.js"></script>
+<script src="js/galaxy.js"></script>
+<script src="js/typing.js"></script>
+<script src="js/prompt-builder.js"></script>
+<script src="js/theme-playground.js"></script>
+<script src="js/speed.js"></script>
+<script src="js/memory.js"></script>
+<script src="js/reveal.js"></script>
+<script src="js/faq.js"></script>
+<script src="js/copy.js"></script>
 </body>
 </html>

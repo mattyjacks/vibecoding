@@ -1,13 +1,32 @@
 @keyframes twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
 @keyframes drift { from { transform: translateY(0); } to { transform: translateY(-8px); } }
 .twinkle { animation: twinkle 3s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none; transition: none; }
+
+/* Reveal-on-scroll: hidden only when JS runs (main.js adds .js),
+ * fades/slides in on .is-visible. No-JS visitors see everything. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
-.reveal { opacity: 1; }
-.reveal.is-visible { outline: none; }
+.reveal.is-visible { opacity: 1; transform: none; }
+
 .neon-line {
   height: 2px;
   background: linear-gradient(90deg, var(--pink), var(--blue));
   border: 0;
+}
+
+/* Card hover lift */
+.card, .panel { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--pink);
+  box-shadow: 0 10px 34px rgba(255, 79, 216, 0.22);
+}
+.panel:hover { border-color: var(--blue); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
 }

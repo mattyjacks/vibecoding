@@ -5,6 +5,13 @@
     radial-gradient(600px 220px at 18% 18%, rgba(255, 79, 216, 0.22), transparent 70%),
     radial-gradient(700px 260px at 82% 30%, rgba(56, 225, 255, 0.20), transparent 70%);
 }
+.hero-full {
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  padding: 4.5rem 0 3.5rem;
+  position: relative;
+}
 .hero-kicker {
   display: inline-block;
   border: 1px solid var(--pink);
@@ -16,11 +23,63 @@
   margin-bottom: 1rem;
 }
 .hero h1 { max-width: 22ch; margin-bottom: 0.8rem; }
+.hero-full h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); max-width: 20ch; }
 .hero h1 .neon-pink { color: var(--pink); }
 .hero h1 .neon-blue { color: var(--blue); }
 .hero-sub { max-width: 62ch; color: var(--muted); font-size: 1.08rem; }
 .hero-actions { display: flex; gap: 0.75rem; margin-top: 1.2rem; flex-wrap: wrap; }
 .hero-note { margin-top: 1rem; font-size: 0.92rem; }
+
+/* Animated gradient headline sweep */
+.hero-animated {
+  background: linear-gradient(92deg, var(--pink) 10%, #b388ff 45%, var(--blue) 90%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hero-sheen 6s linear infinite;
+}
+@keyframes hero-sheen {
+  to { background-position: 200% center; }
+}
+
+/* Live typing line */
+.typing-line {
+  font-size: 1.15rem;
+  color: var(--ink);
+  min-height: 2em;
+  margin-top: 1rem;
+}
+.typing-caret {
+  display: inline-block;
+  width: 0.6em;
+  animation: caret-blink 1s steps(1) infinite;
+  color: var(--blue);
+}
+@keyframes caret-blink { 50% { opacity: 0; } }
+
+/* Scroll indicator */
+.scroll-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 1.1rem;
+  transform: translateX(-50%);
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+.scroll-hint .chev {
+  display: inline-block;
+  color: var(--blue);
+  animation: bob 1.6s ease-in-out infinite;
+  font-size: 1.3rem;
+}
+@keyframes bob { 50% { transform: translateY(6px); } }
+
 .die-trying {
   border: 2px dashed var(--gold);
   color: var(--gold);
@@ -29,4 +88,10 @@
   border-radius: 10px;
   margin-top: 1rem;
   font-weight: bold;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-animated { animation: none; }
+  .typing-caret { animation: none; }
+  .scroll-hint .chev { animation: none; }
 }

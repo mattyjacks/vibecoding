@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neon Reaction Game — Valley's AI Playground</title>
-<meta name="description" content="A neon reaction game: wait for green, click fast, beat your best.">
+<title>Neon Reaction Sprint — Levels, Streaks & Best Times | Valley's AI Playground</title>
+<meta name="description" content="The DIE TRYING arcade: three reaction levels, streaks, and best times saved in your browser. Wait for green, then strike.">
+<meta property="og:title" content="Neon Reaction Sprint — Valley's AI Playground">
+<meta property="og:description" content="Three levels, streaks, best times. Green means go.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai.mattyjacks.com/game.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='28' fill='%23070b1a'/><circle cx='32' cy='32' r='21' fill='none' stroke='%23ff4fd8' stroke-width='6'/><circle cx='45' cy='21' r='7' fill='%2338e1ff'/></svg>">
 <link rel="stylesheet" href="css/variables.css">
 <link rel="stylesheet" href="css/reset.css">
 <link rel="stylesheet" href="css/base.css">
@@ -17,37 +22,52 @@
 <link rel="stylesheet" href="css/forms.css">
 <link rel="stylesheet" href="css/footer.css">
 <link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/galaxy.css">
+<link rel="stylesheet" href="css/demos.css">
+<link rel="stylesheet" href="css/faq.css">
 <link rel="stylesheet" href="css/responsive.css">
 <link rel="stylesheet" href="css/print.css">
 </head>
 <body>
+<canvas id="galaxy-canvas" aria-hidden="true"></canvas>
+<div class="nebula-veil" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap nav-row">
 <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span><b>Valley's AI Playground</b><small>ai.mattyjacks.com · MattyJacks LLC</small></span></a>
 <button class="btn btn-small nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mainnav">Menu</button>
 <nav class="main-nav" data-main-nav id="mainnav" aria-label="Main"><ul>
-<li><a href="index.html">Home</a></li><li><a href="demos.html">Demos</a></li><li><a href="game.html">Game</a></li><li><a href="prompts.html">Prompts</a></li><li><a href="workflow.html">Workflow</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
+<li><a href="index.html">Home</a></li><li><a href="demos.html">Demos</a></li><li><a href="game.html">Game</a></li><li><a href="prompts.html">Prompts</a></li><li><a href="workflow.html">Workflow</a></li><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
 </ul></nav></div></header>
 <main id="main"><div class="wrap">
 <section class="block"><span class="hero-kicker">DIE TRYING arcade</span>
-<h1>Neon reaction game</h1>
-<p class="muted">Press Start, wait for green, then click the stage as fast as you can. Clicking early is a false start.</p>
-<div class="game-hud">
-<div class="panel"><b>Best</b><br><span id="reactionBest">—</span></div>
-<div class="panel"><b>Rule</b><br><span>Green means go.</span></div>
-<div class="panel no-print"><b>Controls</b><br><button class="btn btn-primary" id="reactionStart">Start</button></div>
+<h1>Neon reaction sprint</h1>
+<p class="muted">Press Start, wait for green, then strike — click the stage or press Enter/Space. False starts reset your streak. Best times live in <i>your</i> browser only; nothing leaves your device.</p>
+<div data-reaction-game>
+<div class="level-row no-print reveal" role="group" aria-label="Difficulty level">
+<button class="btn btn-small" type="button" data-rg-level="chill" aria-pressed="false">Chill — slow window</button>
+<button class="btn btn-small" type="button" data-rg-level="classic" aria-pressed="true">Classic</button>
+<button class="btn btn-small" type="button" data-rg-level="blazing" aria-pressed="false">Blazing — blink and miss</button>
 </div>
-<div class="game-stage" id="reactionStage" role="status" tabindex="0"><p>Press Start, then wait...</p></div>
+<div class="game-hud">
+<div class="panel glass reveal"><b>Best (this level)</b><br><span data-rg-best>—</span></div>
+<div class="panel glass reveal"><b>Streak</b><br><span data-rg-streak class="streak-flame">0</span></div>
+<div class="panel glass no-print reveal"><b>Controls</b><br><button class="btn btn-primary" type="button" data-rg-start>Start</button></div>
+</div>
+<div class="game-stage reveal" data-rg-stage><p>Press Start, then wait...</p></div>
 <h2 style="margin-top:1.5rem">Attempts</h2>
-<ul id="reactionLog"></ul>
-<p class="muted"><a href="demos.html">Back to gallery</a></p>
+<ul data-rg-log style="list-style:none"></ul>
+</div>
+<div class="grid-2" style="margin-top:1.5rem">
+<div class="panel glass reveal"><h2>How scoring works</h2><ul><li><b>Chill:</b> long fuse (1.5–3.5s). Learn the rhythm.</li><li><b>Classic:</b> the original window (1.2–4s).</li><li><b>Blazing:</b> short fuse (0.6–1.8s). For the brave.</li><li>Streaks grow on clean hits and reset on false starts.</li></ul></div>
+<div class="panel glass reveal"><h2>Keep playing</h2><p>Two more arcade toys wait in the gallery: a 30-second typing sprint and an 8-pair memory match.</p><p><a class="btn btn-small btn-primary" href="demos.html#demo-speed">Typing + memory</a> <a class="btn btn-small" href="demos.html">All demos</a></p></div>
+</div>
 </section>
 </div></main>
 <footer class="site-footer"><div class="wrap footer-grid">
 <div><h2>Valley's AI Playground</h2><p class="muted">An AI-made site by MattyJacks LLC. Valley Net is Matthew Jackson's AI concierge.</p><p>Questions: <a href="mailto:matt@mattyjacks.com">matt@mattyjacks.com</a></p><p><button class="btn btn-small" id="contrastToggle" aria-pressed="false">High contrast</button> <button class="btn btn-small" id="toTop">Back to top</button></p></div>
-<div><h3>Explore</h3><ul><li><a href="index.html">Home</a></li><li><a href="demos.html">Demos</a></li><li><a href="game.html">Game</a></li><li><a href="prompts.html">Prompts</a></li><li><a href="workflow.html">Workflow</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h3>Explore</h3><ul><li><a href="index.html">Home</a></li><li><a href="demos.html">Demos</a></li><li><a href="game.html">Game</a></li><li><a href="prompts.html">Prompts</a></li><li><a href="workflow.html">Workflow</a></li><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="people/index.html">People</a></li></ul></div>
 <div><h3>Legal</h3><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="sitemap.xml">Sitemap</a></li><li><a href="robots.txt">Robots</a></li></ul><p class="muted">© <span data-year>2026</span> MattyJacks LLC · DIE TRYING</p></div>
-</div><div class="wrap footer-base"><p>ai.mattyjacks.com — Valley's AI Playground. Built with HTML, CSS, and classic JavaScript.</p></div></footer>
+</div><div class="wrap footer-base"><p>ai.mattyjacks.com — Valley's AI Playground. Built with HTML, CSS, and classic JavaScript. No external dependencies.</p></div></footer>
 <script src="js/main.js"></script>
 <script src="js/nav.js"></script>
 <script src="js/counters.js"></script>
@@ -59,5 +79,13 @@
 <script src="js/scroll.js"></script>
 <script src="js/footer-year.js"></script>
 <script src="js/accessibility.js"></script>
+<script src="js/galaxy.js"></script>
+<script src="js/typing.js"></script>
+<script src="js/prompt-builder.js"></script>
+<script src="js/theme-playground.js"></script>
+<script src="js/speed.js"></script>
+<script src="js/memory.js"></script>
+<script src="js/reveal.js"></script>
+<script src="js/faq.js"></script>
 </body>
 </html>
