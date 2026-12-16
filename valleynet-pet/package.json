@@ -1,0 +1,32 @@
+{
+  "name": "valleynet-pet",
+  "version": "1.0.0",
+  "description": "ValleyNet desktop pet — Valley overlay for Windows. Always-on-top transparent pet with idle, stretch, wave, sleep, happy, wander states.",
+  "main": "main.js",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check main.js && node --check preload.js && node --check renderer/pet.js && echo OK",
+    "dist": "electron-builder --win portable",
+    "make-assets-note": "echo Place valley.webp in assets/valley.webp (320px+ square, transparent background recommended)"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.mattyjacks.valleynet-pet",
+    "productName": "ValleyNet Pet",
+    "win": {
+      "target": ["portable"]
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "assets/valley.webp",
+      "package.json"
+    ]
+  }
+}

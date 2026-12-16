@@ -1,0 +1,4 @@
+Place the provided valley.webp here (assets/valley.webp).
+Square image, 320px or larger, transparent background recommended.
+Valley look: long blonde hair, glowing red eyes, black gaming headset,
+white choker, white tank under black fishnet.

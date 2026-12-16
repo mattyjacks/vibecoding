@@ -1,0 +1,6 @@
+ADDITION Matthew Dec 16, 2026: ValleyNet Pet must sign in to GiveGigs to use Valley Commander (CMDR).
+- Secure sign-in flow: open GiveGigs auth in system browser / device-code style if available, else API key entry stored in Windows Credential Manager/DPAPI, never plaintext/repo. Show connection status in tray/bubble.
+- Use GiveGigs API: GET /api/ai/me verify, /api/agent-mail/list unread, commander endpoint /api/ai/commander (coded CMDR), tools catalog. Pet bubbles for new ai@givegigs.com mail, tasks, reminders. Click bubble opens givegigs.com/mail.
+- Approval-gated writes only: pet never sends mail/spends without Matthew explicit approval in UI. Read/triage default.
+- .gitignore secrets/settings/build outputs BEFORE build (autopush every 30 min).
+Implement in valleynet-pet, update README, verify syntax.

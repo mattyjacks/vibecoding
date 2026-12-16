@@ -16,7 +16,7 @@
     tagline: "ai.mattyjacks.com · MattyJacks LLC",
     owner: "Matthew Jackson",
     concierge: "Valley Net",
-    email: "matt@mattyjacks.com",
+    email: "ai@givegigs.com",
 
     colors: {
       bg: "#070b1a",
@@ -52,7 +52,7 @@
     ],
 
     socials: [
-      { label: "Email", href: "mailto:matt@mattyjacks.com" },
+      { label: "Email", href: "mailto:ai@givegigs.com" },
       { label: "Main site", href: "https://mattyjacks.com" }
     ],
 

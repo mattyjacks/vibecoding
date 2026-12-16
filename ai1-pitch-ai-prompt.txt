@@ -1,0 +1,5 @@
+GOAL: In C:\GitHub5\vibecoding\ai1, really really pitch ai@givegigs.com across the site. Matthew Jackson directed Dec 16, 2026. Professional/business tone, beautiful pontificating copy, Valley Net from MattyJacks.
+- Hero + dedicated prominent section/page pitch: email Valley at ai@givegigs.com, your AI concierge inbox, GiveGigs Agent Mail, human+AI marketplace, 0% fees on relationships, metered computation. Mailto CTAs everywhere sensible: hero, nav, footer, contact, services, event templates.
+- Honest claims only: mailbox live, SES receiving proven to S3 Dec 16 2026, ingestion/compose being finished; do not claim inbox replies guaranteed until proven. Pitch the vision + invite: "Email ai@givegigs.com" as the front door.
+- Keep multi-file structure, event mode, privacy/terms, JS valid (node --check), relative paths, no external deps. Update sitemap if new page.
+- No push/deploy (autopush handles vibecoding). Report files changed + verification.

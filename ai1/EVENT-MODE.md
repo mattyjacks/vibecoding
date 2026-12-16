@@ -58,7 +58,8 @@ pages read from it.
 
 **1 min — Show & share.** Open `people/<their-name>.html`, hand it over.
 Hit the **"Claim this page"** button together — it opens an email to
-matt@mattyjacks.com with the subject pre-filled. Also show them
+ai@givegigs.com (Valley's AI concierge inbox, the front door of GiveGigs
+Agent Mail) with the subject pre-filled. Also show them
 `people/index.html`: their card is already in the gallery.
 
 ## Commands cheat-sheet

@@ -1,5 +1,6 @@
 /* forms.js - mailto contact form composer with validation.
- * No network: opens the visitor's email app addressed to matt@mattyjacks.com. */
+ * No network: opens the visitor's email app addressed to ai@givegigs.com,
+ * Valley's AI concierge inbox (GiveGigs Agent Mail front door). */
 (function () {
   "use strict";
   function init() {
@@ -35,8 +36,8 @@
 
       var subject = encodeURIComponent("[" + topic + "] Hello from " + name);
       var body = encodeURIComponent(msg + "\n\n— " + name + (email ? " (" + email + ")" : ""));
-      window.location.href = "mailto:matt@mattyjacks.com?subject=" + subject + "&body=" + body;
-      say("Opening your email app to matt@mattyjacks.com — hit send there and Matthew will reply.");
+      window.location.href = "mailto:ai@givegigs.com?subject=" + subject + "&body=" + body;
+      say("Opening your email app to ai@givegigs.com — hit send there and Valley's team will reply.");
     });
   }
   window.ValleyForms = { init: init };

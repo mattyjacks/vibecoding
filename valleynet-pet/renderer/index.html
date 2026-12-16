@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ValleyNet Pet</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="stage">
+    <div id="bubble" class="hidden" role="status" aria-live="polite"></div>
+    <div id="pet" title="Valley — drag to move, click for a bounce">
+      <img id="valleyImg" src="../assets/valley.webp" alt="Valley: long blonde hair, glowing red eyes, black gaming headset, white choker, white tank under black fishnet" draggable="false">
+      <div id="fallback" class="hidden" aria-hidden="true">
+        <div class="fb-face">♥ Valley ♥</div>
+        <div class="fb-sub">put valley.webp in assets/</div>
+      </div>
+      <div id="zzz" class="hidden">z z z</div>
+    </div>
+    <div id="controls">
+      <button id="btnSleep" type="button" title="Sleep / wake">💤</button>
+      <button id="btnWave" type="button" title="Wave">👋</button>
+      <button id="btnGhost" type="button" title="Click-through on/off">👻</button>
+    </div>
+  </div>
+  <script src="pet.js"></script>
+</body>
+</html>

@@ -24,7 +24,7 @@ param(
   [string]$Idea3 = "",
   [string]$Date = "",
   [string]$Slug = "",
-  [string]$Email = "matt@mattyjacks.com",
+  [string]$Email = "ai@givegigs.com",
   [string]$SiteName = "Valley's AI Playground"
 )
 

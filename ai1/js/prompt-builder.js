@@ -29,7 +29,7 @@
     if (forbid.length) {
       parts.push("Forbidden moves: " + forbid.join("; ") + ".");
     }
-    parts.push("Before finishing, verify: every link resolves, every CSS/JS ref loads, footer reads 'Questions: matt@mattyjacks.com'.");
+    parts.push("Before finishing, verify: every link resolves, every CSS/JS ref loads, footer reads 'Valley, your AI concierge: ai@givegigs.com'.");
     parts.push("End with: files created, lines added, and anything left unverified.");
     return parts.join("\n\n");
   }
