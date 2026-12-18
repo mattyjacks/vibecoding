@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IEEE Boston — Redesign Concept (Unofficial)</title>
+<meta name="description" content="Unofficial redesign concept for IEEE Boston Section: events, courses, chapters, The Reflector, and ICAD 2027 at Tufts University.">
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{
+  --ieee:#00629b; --ieee-dark:#003a5c; --navy:#071e33; --navy2:#0b2f4d;
+  --cyan:#00b5e2; --teal:#00a99d; --amber:#ffb81c; --ink:#132433; --muted:#5b6f7f;
+  --bg:#f4f8fb; --card:#fff; --line:#dbe7ef; --radius:20px;
+  --shadow:0 18px 45px rgba(7,30,51,.13); --shadow-sm:0 8px 24px rgba(7,30,51,.09);
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:var(--ieee);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,calc(100% - 40px));margin-inline:auto}
+.concept{background:#fff3d6;color:#5c4300;border-bottom:1px solid #f0d48a;font-size:.88rem;font-weight:650;text-align:center;padding:.55rem 1rem}
+.concept strong{text-transform:uppercase;letter-spacing:.08em}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:1.4rem;min-height:72px}
+.brand{display:flex;align-items:center;gap:.8rem;color:var(--navy);text-decoration:none;margin-right:auto}
+.mark{width:52px;height:48px;flex:0 0 auto;border-radius:13px;background:linear-gradient(145deg,var(--ieee),var(--navy));color:#fff!important;display:grid;place-items:center;font-weight:900;font-size:.92rem;letter-spacing:.02em;box-shadow:var(--shadow-sm)}
+.brand b{display:block;font-size:1.18rem;line-height:1.05;letter-spacing:-.02em;color:var(--navy)}
+.brand .brand-sub{display:block;color:var(--muted);font-size:.78rem;font-weight:650;letter-spacing:.12em;text-transform:uppercase}
+.links{display:flex;gap:1.25rem;align-items:center}
+.links a{color:var(--ink);text-decoration:none;font-weight:650;font-size:.95rem}
+.links a:hover{color:var(--ieee)}
+.links a.btn-primary{color:#fff}.links a.btn-primary:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;border-radius:999px;padding:.78rem 1.25rem;font-weight:800;text-decoration:none;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--ieee);color:#fff;box-shadow:0 10px 24px rgba(0,98,155,.28)}
+.btn-amber{background:var(--amber);color:#2b2100}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.45)}
+.btn-outline{background:#fff;color:var(--ieee);border:1px solid #b9d4e4}
+.menu-btn{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.55rem .8rem;font-weight:800;color:var(--navy)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 520px at 88% -10%,rgba(0,181,226,.38),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(0,169,157,.28),transparent 55%),linear-gradient(135deg,var(--navy) 0%,var(--navy2) 58%,var(--ieee-dark) 100%);color:#fff}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:3rem;align-items:center;padding:4.8rem 0 4.2rem;position:relative;z-index:2}
+.eyebrow{display:inline-flex;gap:.5rem;align-items:center;text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;font-weight:900;color:#9be3ff}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--amber)}
+h1{font-size:clamp(2.7rem,6vw,4.9rem);line-height:.98;letter-spacing:-.045em;margin:.8rem 0 1.1rem}
+h1 em{font-style:normal;color:#7ddcff}
+.lede{font-size:clamp(1.05rem,2vw,1.28rem);color:#d7e9f4;max-width:42rem;margin:0 0 1.7rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero-note{color:#a9c6d8;font-size:.9rem;margin-top:1rem}
+.hero-card{background:rgba(255,255,255,.97);color:var(--ink);border-radius:26px;padding:1.6rem;box-shadow:var(--shadow)}
+.hero-card .tag{display:inline-block;background:#e6f4fb;color:var(--ieee-dark);font-weight:900;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;padding:.35rem .65rem;border-radius:999px}
+.hero-card h2{font-size:2rem;line-height:1.05;letter-spacing:-.03em;margin:.8rem 0 .5rem;color:var(--navy)}
+.hero-card p{color:var(--muted);margin:.3rem 0 1.1rem}
+.date-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}
+.date-box{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:.9rem}
+.date-box b{display:block;color:var(--navy);font-size:1.05rem}.date-box span{color:var(--muted);font-size:.86rem}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem;text-align:center;margin:1rem 0}
+.countdown div{background:var(--navy);color:#fff;border-radius:14px;padding:.65rem .2rem}
+.countdown b{display:block;font-size:1.35rem;line-height:1}.countdown span{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#a9c6d8}
+.circuit{position:absolute;inset:auto -120px -160px auto;width:620px;opacity:.22;z-index:1}
+.quick{margin-top:-2rem;position:relative;z-index:3}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.quick a{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.15rem;text-decoration:none;color:var(--ink);box-shadow:var(--shadow-sm);display:block}
+.quick a:hover{border-color:#9fc9df;transform:translateY(-2px)}
+.quick .ico{font-size:1.45rem}.quick b{display:block;color:var(--navy);margin:.35rem 0 .15rem}.quick span{color:var(--muted);font-size:.9rem}
+section{padding:4.6rem 0}
+.section-head{max-width:760px;margin-bottom:2rem}
+.section-head h2{font-size:clamp(2rem,4vw,3rem);line-height:1.05;letter-spacing:-.035em;color:var(--navy);margin:.5rem 0 .7rem}
+.section-head p{color:var(--muted);font-size:1.05rem;margin:0}
+.kicker{text-transform:uppercase;letter-spacing:.15em;font-size:.75rem;font-weight:900;color:var(--ieee)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.45rem;box-shadow:var(--shadow-sm)}
+.card h3{color:var(--navy);line-height:1.25;margin:.55rem 0 .5rem;font-size:1.22rem}
+.card p{color:var(--muted);margin:.3rem 0 1rem}
+.pill{display:inline-block;border-radius:999px;padding:.28rem .65rem;font-size:.74rem;font-weight:850;letter-spacing:.05em;text-transform:uppercase;background:#e6f4fb;color:var(--ieee-dark)}
+.pill.amber{background:#fff3d6;color:#7a5a00}.pill.teal{background:#e0f5f2;color:#00695f}
+.meta{font-size:.92rem;color:var(--muted);display:grid;gap:.25rem;margin:.8rem 0}
+.meta b{color:var(--ink)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+.reflector{background:linear-gradient(135deg,#fff 0%,#eef7fc 100%);border:1px solid var(--line);border-radius:28px;padding:2.2rem;box-shadow:var(--shadow-sm)}
+.reflector h3{font-family:Georgia,"Times New Roman",serif;font-size:2.5rem;color:var(--navy);margin:.4rem 0;line-height:1}
+.checks{list-style:none;padding:0;margin:1.2rem 0;display:grid;gap:.7rem}
+.checks li{padding-left:1.9rem;position:relative;color:var(--muted)}
+.checks li::before{content:"✓";position:absolute;left:0;top:.05rem;width:1.35rem;height:1.35rem;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:900}
+.dark{background:var(--navy);color:#fff}
+.dark .section-head h2{color:#fff}.dark .section-head p{color:#b9d2e2}.dark .kicker{color:#7ddcff}
+.chapter-tools{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.4rem}
+.chip{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:.5rem .9rem;font-weight:750;cursor:pointer}
+.chip[aria-pressed="true"]{background:#fff;color:var(--navy)}
+.chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.chapter{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:1.2rem}
+.chapter h3{margin:.2rem 0 .4rem;font-size:1.08rem}.chapter p{color:#b9d2e2;font-size:.92rem;margin:0}
+.chapter[hidden]{display:none}
+.leadership{display:grid;grid-template-columns:1.05fr .95fr;gap:1.2rem}
+.leader-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;box-shadow:var(--shadow-sm)}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1rem}
+.role{background:var(--bg);border:1px solid var(--line);border-radius:15px;padding:1rem}
+.role b{color:var(--navy);display:block}.role span{color:var(--muted);font-size:.9rem}
+.quote{font-family:Georgia,serif;font-size:1.35rem;line-height:1.45;color:var(--navy)}
+.contacts{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.contact-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.25rem;box-shadow:var(--shadow-sm)}
+.contact-card h3{color:var(--navy);margin:.2rem 0 .35rem;font-size:1.08rem;line-height:1.3}
+.contact-card p{color:var(--muted);font-size:.92rem;margin:.2rem 0 .7rem}
+.contact-card a{font-weight:750;overflow-wrap:anywhere}
+.contact-note{color:var(--muted);font-size:.92rem;margin-top:1.2rem}
+.member{background:linear-gradient(120deg,var(--ieee),#0086b8 55%,var(--teal));color:#fff;border-radius:30px;padding:2.6rem;display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;box-shadow:var(--shadow)}
+.member h2{font-size:clamp(2rem,4vw,3rem);line-height:1.05;letter-spacing:-.03em;margin:.4rem 0 .7rem}
+.member p{color:#e2f3fb;margin:0}
+.member-box{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:1.4rem}
+.member-box ul{margin:.5rem 0 1.2rem;padding-left:1.2rem;color:#eef9ff}
+footer{background:#041524;color:#a9c6d8;padding:3rem 0 2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+footer h3{color:#fff;margin:.2rem 0 .7rem} footer a{color:#d7e9f4;text-decoration:none} footer a:hover{text-decoration:underline}
+.footer-links{display:grid;gap:.45rem}
+.disclaimer{border-top:1px solid rgba(255,255,255,.16);margin-top:2rem;padding-top:1.2rem;font-size:.88rem}
+@media (max-width:960px){
+  .hero-grid,.split,.leadership,.member{grid-template-columns:1fr}
+  .quick-grid{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}.chapters{grid-template-columns:1fr 1fr}.contacts{grid-template-columns:1fr 1fr}
+  .links{display:none;position:absolute;top:72px;left:20px;right:20px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:1rem;box-shadow:var(--shadow);flex-direction:column;align-items:stretch}
+  .links.open{display:flex}.links .btn{text-align:center}.menu-btn{display:block}
+}
+@media (max-width:620px){
+  .wrap{width:calc(100% - 28px)} section{padding:3.2rem 0}
+  .hero-grid{padding:3.2rem 0 3.4rem}.quick-grid,.cards,.chapters,.footer-grid,.roles,.contacts{grid-template-columns:1fr}
+  .quick{margin-top:-1.2rem}.date-row{grid-template-columns:1fr 1fr}.member,.reflector{padding:1.6rem}
+  .brand .brand-sub{display:none}.countdown b{font-size:1.1rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="concept"><strong>Concept redesign</strong> — unofficial design study, not the official IEEE Boston website. Verify all details at ieeeboston.org.</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="IEEE Boston concept home">
+      <span class="mark" aria-hidden="true">IEEE</span>
+      <span><b>Boston Section</b><span class="brand-sub">Engineering community</span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <nav class="links" id="navLinks" aria-label="Primary">
+      <a href="#events">Events</a><a href="#courses">Courses</a><a href="#reflector">The Reflector</a>
+      <a href="#chapters">Chapters</a><a href="#leadership">Leadership</a><a href="#contact">Contact</a>
+      <a class="btn btn-primary" href="#membership">Join IEEE</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <svg class="circuit" viewBox="0 0 600 400" fill="none" aria-hidden="true"><g stroke="#7ddcff" stroke-width="2"><path d="M20 340h180V220h150V90h230"/><path d="M60 380h120V280h210V150h190"/><path d="M0 180h140v-90h180v-60h180"/></g><g fill="#ffb81c"><circle cx="200" cy="220" r="8"/><circle cx="350" cy="90" r="8"/><circle cx="390" cy="150" r="8"/><circle cx="320" cy="30" r="8"/></g></svg>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">We are IEEE Boston</span>
+        <h1>The professional home for <em>engineering &amp; technology.</em></h1>
+        <p class="lede">Meet the people, chapters, courses, and conferences shaping engineering across Boston and New England — from students and young professionals to seasoned experts.</p>
+        <div class="hero-actions">
+          <a class="btn btn-amber" href="#events">Explore events</a>
+          <a class="btn btn-ghost" href="#chapters">Find your chapter</a>
+        </div>
+        <p class="hero-note">Technical meetings · Professional development · Conferences · Community</p>
+      </div>
+
+      <aside class="hero-card" aria-labelledby="icad-title">
+        <span class="tag">Save the date · June 2027</span>
+        <h2 id="icad-title">ICAD 2027</h2>
+        <p>The 3rd Annual ICAD Conference will once again take place at Tufts University.</p>
+        <div class="date-row">
+          <div class="date-box"><b>June 29–30, 2027</b><span>Conference dates</span></div>
+          <div class="date-box"><b>Tufts University</b><span>Host location</span></div>
+        </div>
+        <div class="countdown" aria-label="Countdown to June 29, 2027">
+          <div><b id="cd-d">—</b><span>Days</span></div><div><b id="cd-h">—</b><span>Hours</span></div>
+          <div><b id="cd-m">—</b><span>Mins</span></div><div><b id="cd-s">—</b><span>Secs</span></div>
+        </div>
+        <a class="btn btn-primary" href="https://ieeeboston.org/">Conference details on the official site</a>
+      </aside>
+    </div>
+  </div>
+
+  <div class="wrap quick" aria-label="Quick paths">
+    <div class="quick-grid">
+      <a href="#events"><span class="ico" aria-hidden="true">📅</span><b>Attend</b><span>Meetings, webinars &amp; conferences</span></a>
+      <a href="#courses"><span class="ico" aria-hidden="true">🎓</span><b>Learn</b><span>Online &amp; on-demand training</span></a>
+      <a href="#chapters"><span class="ico" aria-hidden="true">🧭</span><b>Connect</b><span>Chapters &amp; affinity groups</span></a>
+      <a href="#reflector"><span class="ico" aria-hidden="true">📰</span><b>Stay current</b><span>News in <em>The Reflector</em></span></a>
+    </div>
+  </div>
+
+  <section id="events">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Events &amp; conferences</span>
+        <h2>What’s happening in the Section</h2>
+        <p>A clearer calendar surface for technical meetings, webinars, and IEEE Boston sponsored conferences and symposiums. Always confirm time, location, and registration on the official listing.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="pill amber">Conference</span>
+          <h3>ICAD 2027</h3>
+          <p>The 3rd Annual ICAD Conference returns to Tufts University.</p>
+          <div class="meta"><span><b>When:</b> June 29–30, 2027</span><span><b>Where:</b> Tufts University</span></div>
+          <a href="https://ieeeboston.org/">Official details →</a>
+        </article>
+        <article class="card">
+          <span class="pill">Webinar</span>
+          <h3>Python Applications for Digital Design and Signal Processing</h3>
+          <p>An online session listed by IEEE Boston for early 2027.</p>
+          <div class="meta"><span><b>When:</b> February 4, 2027 · 6:00 p.m. ET</span><span><b>Where:</b> Zoom</span></div>
+          <a href="https://ieeeboston.org/">Check the official listing →</a>
+        </article>
+        <article class="card">
+          <span class="pill teal">Section life</span>
+          <h3>Boston Section Elections</h3>
+          <p>Officers set the Section’s priorities: conferences and courses, support for chapters and affinity groups, and how students, young professionals, and members come together.</p>
+          <div class="meta"><span><b>Focus:</b> 2027 officer elections</span></div>
+          <a href="#leadership">How leadership works →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="courses" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Professional development</span>
+        <h2>Online and on-demand training</h2>
+        <p>Learn from seasoned professionals, at your own pace, with dedicated online support — wherever you are.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><span class="pill">01 · Expert trainers</span><h3>Instruction from practitioners</h3><p>Online training with an expert gives learners anywhere in the world high-quality instruction from seasoned professionals.</p></article>
+        <article class="card"><span class="pill">02 · On-demand access</span><h3>Learn at your pace</h3><p>Revisit topics as needed and fit professional development around real engineering work.</p></article>
+        <article class="card"><span class="pill">03 · Online support</span><h3>Help when you need it</h3><p>Dedicated online support ensures learners receive prompt assistance.</p></article>
+      </div>
+      <h3 style="color:var(--navy);margin:2.2rem 0 .8rem">Course themes recently listed by the Section</h3>
+      <p style="color:var(--muted);max-width:820px">Software development for medical device manufacturers · Design thinking for technical work · Reliability engineering · Electromagnetics fundamentals · Embedded Linux · Real-time operating systems. Availability changes — see the official course catalog for current offerings.</p>
+      <a class="btn btn-outline" href="https://ieeeboston.org/">Browse courses on ieeeboston.org</a>
+    </div>
+  </section>
+
+  <section id="reflector">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">Newsletter</span>
+        <h2 style="font-size:clamp(2rem,4vw,3rem);line-height:1.05;letter-spacing:-.035em;color:var(--navy);margin:.5rem 0 .7rem">The story of the Section, in your inbox.</h2>
+        <p style="color:var(--muted);font-size:1.05rem">Read about what’s happening in the Boston Section — words from leadership, meeting notices, courses, conferences, and more.</p>
+        <ul class="checks">
+          <li>Leadership editorials and Section news</li>
+          <li>Meeting, course, and conference notices</li>
+          <li>Chapter and affinity-group activity</li>
+        </ul>
+        <a class="btn btn-primary" href="https://ieeeboston.org/">Read <em>The Reflector</em></a>
+      </div>
+      <div class="reflector" aria-label="Reflector preview card">
+        <span class="pill amber">Boston Blog · Newsletter</span>
+        <h3>The Reflector</h3>
+        <p style="color:var(--muted)">Recent coverage has included artificial intelligence in medicine, the Section’s year in review, elections, awards, and the people volunteering behind the programs.</p>
+        <div class="meta"><span><b>Inside:</b> leadership · meetings · courses · conferences</span><span><b>For:</b> members, students &amp; the wider engineering community</span></div>
+        <a href="https://ieeeboston.org/">Latest edition on the official site →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="chapters" class="dark">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Chapters &amp; affinity groups</span>
+        <h2>Find your technical community</h2>
+        <p>Chapter and affinity-group programs span the disciplines that make Boston an international center for engineering and technology. Filter by interest:</p>
+      </div>
+      <div class="chapter-tools" role="group" aria-label="Filter chapter themes">
+        <button class="chip" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" data-filter="computing" aria-pressed="false">Computing &amp; AI</button>
+        <button class="chip" data-filter="hardware" aria-pressed="false">Hardware &amp; systems</button>
+        <button class="chip" data-filter="people" aria-pressed="false">People &amp; careers</button>
+      </div>
+      <div class="chapters" id="chapterGrid">
+        <article class="chapter" data-cat="computing"><h3>Artificial Intelligence</h3><p>AI research, applications, and the engineers building what’s next.</p></article>
+        <article class="chapter" data-cat="computing"><h3>Communications</h3><p>Networks, signal processing, and connected systems.</p></article>
+        <article class="chapter" data-cat="hardware"><h3>Power &amp; Energy</h3><p>Generation, delivery, and the evolving grid.</p></article>
+        <article class="chapter" data-cat="hardware"><h3>Photonics</h3><p>Light-based technologies from devices to systems.</p></article>
+        <article class="chapter" data-cat="hardware"><h3>Biomedical Engineering</h3><p>Where engineering meets medicine and human health.</p></article>
+        <article class="chapter" data-cat="hardware"><h3>Electromagnetic Compatibility</h3><p>Designing electronics that work reliably together.</p></article>
+        <article class="chapter" data-cat="people"><h3>Reliability</h3><p>Building products and systems people can depend on.</p></article>
+        <article class="chapter" data-cat="people"><h3>Consulting &amp; Networking</h3><p>Professional practice, careers, and community connection.</p></article>
+      </div>
+      <p style="color:#b9d2e2;margin-top:1.4rem">Themes shown reflect program areas named in recent Section coverage. See the official site for the full chapter and affinity-group directory.</p>
+    </div>
+  </section>
+
+  <section id="leadership">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Leadership &amp; volunteering</span>
+        <h2>Run by members, for members</h2>
+        <p>Volunteers lead the Section, its chapters and affinity groups, committees, and conferences — and elections decide who sets the priorities each year.</p>
+      </div>
+      <div class="leadership">
+        <div class="leader-card">
+          <span class="pill">How it works</span>
+          <h3 style="color:var(--navy);font-size:1.5rem;margin:.7rem 0 .4rem">Elected officers, chapter leaders, committees</h3>
+          <p style="color:var(--muted)">The people members elect shape which conferences and courses run, how chapters and affinity groups are supported, and how students, young professionals, and members across New England are brought together.</p>
+          <div class="roles">
+            <div class="role"><b>Chair &amp; Vice-Chair</b><span>Section direction and priorities</span></div>
+            <div class="role"><b>Secretary &amp; Treasurer</b><span>Records, governance, and stewardship</span></div>
+            <div class="role"><b>Chapter leaders</b><span>Technical programs in each discipline</span></div>
+            <div class="role"><b>Committees</b><span>Membership, professional development &amp; more</span></div>
+          </div>
+        </div>
+        <div class="leader-card">
+          <span class="pill teal">Why volunteer?</span>
+          <p class="quote">“Volunteering transforms membership from a line on a resume into a meaningful journey of leadership, impact, and global connection.”</p>
+          <p style="color:var(--muted)">— featured in recent IEEE Boston coverage</p>
+          <a class="btn btn-outline" href="https://ieeeboston.org/">Meet the leadership on the official site</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Contact us</span>
+        <h2>Reach the Boston Section</h2>
+        <p>Have a question, comment, or idea? Choose the Section role that fits — these are the contact addresses published on the official IEEE Boston site.</p>
+      </div>
+      <div class="contacts">
+        <article class="contact-card"><h3>Chair</h3><p>Boston Section Chair</p><a href="mailto:chair-boston@ieee.org">chair-boston@ieee.org</a></article>
+        <article class="contact-card"><h3>Vice Chair</h3><p>Boston Section Vice Chair</p><a href="mailto:vc-boston@ieee.org">vc-boston@ieee.org</a></article>
+        <article class="contact-card"><h3>Treasurer</h3><p>Boston Section Treasurer</p><a href="mailto:treas-boston@ieee.org">treas-boston@ieee.org</a></article>
+        <article class="contact-card"><h3>Secretary</h3><p>Boston Section Secretary</p><a href="mailto:secretary-boston@ieee.org">secretary-boston@ieee.org</a></article>
+        <article class="contact-card"><h3>Past Chair</h3><p>Boston Section Past Chair</p><a href="mailto:pchair-boston@ieee.org">pchair-boston@ieee.org</a></article>
+        <article class="contact-card"><h3>Chapter Coordinator</h3><p>Boston Section Chapter Coordinator</p><a href="mailto:chcoord-boston@ieee.org">chcoord-boston@ieee.org</a></article>
+        <article class="contact-card"><h3>Business Manager</h3><p>Boston Section Business Manager</p><a href="mailto:info-boston@ieee.org">info-boston@ieee.org</a></article>
+        <article class="contact-card"><h3>Trina Lorigan</h3><p>Business Manager — course proposal questions</p><a href="mailto:t.lorigan@ieee.org">t.lorigan@ieee.org</a><br><a href="tel:+16177588113">617-758-8113</a></article>
+      </div>
+      <p class="contact-note">Source: <a href="https://ieeeboston.org/contact-us/">ieeeboston.org/contact-us</a> (Section leadership roles) and <a href="https://ieeeboston.org/course-proposals/">ieeeboston.org/course-proposals</a> (Trina Lorigan). Confirm current contacts on the official site before writing.</p>
+    </div>
+  </section>
+
+  <section id="membership">
+    <div class="wrap">
+      <div class="member">
+        <div>
+          <span class="eyebrow">Membership</span>
+          <h2>Reach your full potential in a global technology community.</h2>
+          <p>Join professionals, experts, and advisors who can help shape your career, offer resources to acquire new skills, and advance your professional development.</p>
+        </div>
+        <div class="member-box">
+          <b>Start here</b>
+          <ul>
+            <li>Attend a chapter meeting or webinar</li>
+            <li>Read <em>The Reflector</em> for Section news</li>
+            <li>Explore online and on-demand courses</li>
+            <li>Volunteer with a chapter or committee</li>
+          </ul>
+          <a class="btn btn-amber" href="https://ieeeboston.org/">Membership via the official site</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>IEEE Boston Section</h3>
+        <p>The professional home for the engineering and technology community worldwide.</p>
+        <p><a href="https://ieeeboston.org/">ieeeboston.org</a></p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <div class="footer-links"><a href="#events">Events</a><a href="#courses">Courses</a><a href="#chapters">Chapters</a><a href="#reflector">The Reflector</a></div>
+      </div>
+      <div>
+        <h3>Participate</h3>
+        <div class="footer-links"><a href="#leadership">Leadership</a><a href="#contact">Contact</a><a href="#membership">Membership</a><a href="https://ieeeboston.org/">Official website</a></div>
+      </div>
+    </div>
+    <p class="disclaimer"><strong>Unofficial concept:</strong> This single-page redesign study was created locally on December 18, 2026, using publicly listed IEEE Boston information (including ICAD 2027 at Tufts University, June 29–30, 2027). It is not affiliated with or endorsed by IEEE or the IEEE Boston Section, collects no data, and loads no external assets. Confirm every date, course, and registration detail on the official site.</p>
+  </div>
+</footer>
+
+<script>
+// Mobile menu
+const btn=document.getElementById('menuBtn'),links=document.getElementById('navLinks');
+btn.addEventListener('click',()=>{const open=links.classList.toggle('open');btn.setAttribute('aria-expanded',open);});
+links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+
+// ICAD 2027 countdown (June 29, 2027, Eastern)
+const target=new Date('2027-06-29T09:00:00-04:00').getTime();
+const pad=n=>String(n).padStart(2,'0');
+function tick(){
+  let d=Math.max(0,target-Date.now());
+  const days=Math.floor(d/864e5); d%=864e5;
+  const hrs=Math.floor(d/36e5); d%=36e5;
+  const min=Math.floor(d/6e4); const sec=Math.floor(d%6e4/1e3);
+  document.getElementById('cd-d').textContent=days;
+  document.getElementById('cd-h').textContent=pad(hrs);
+  document.getElementById('cd-m').textContent=pad(min);
+  document.getElementById('cd-s').textContent=pad(sec);
+}
+tick(); setInterval(tick,1000);
+
+// Chapter filter
+document.querySelectorAll('.chip').forEach(chip=>{
+  chip.addEventListener('click',()=>{
+    document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));
+    chip.setAttribute('aria-pressed','true');
+    const f=chip.dataset.filter;
+    document.querySelectorAll('.chapter').forEach(card=>{
+      card.hidden = !(f==='all'||card.dataset.cat===f);
+    });
+  });
+});
+</script>
+</body>
+</html>
