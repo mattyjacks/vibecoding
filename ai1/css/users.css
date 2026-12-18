@@ -1,0 +1,106 @@
+/* users.css — directory + portfolio placeholder styles for ai1/users/.
+ * Extends the existing theme (dark teal, gold, cyan). Loaded after the
+ * base stylesheets so these rules add, never override, core layout.
+ */
+
+.user-directory,
+.portfolio-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  margin-top: 1rem;
+}
+
+.user-card,
+.portfolio-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.structure-code {
+  overflow-x: auto;
+  padding: 1rem;
+  border: 1px solid var(--line, #223);
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+}
+
+/* Honest placeholder artwork frames: clearly empty, awaiting files. */
+.art-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  margin-top: 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+.art-placeholder {
+  border: 2px dashed var(--gold, #ffcf5c);
+  border-radius: 0.75rem;
+  min-height: 14rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-align: center;
+  padding: 1.25rem;
+  background: rgba(255, 207, 92, 0.05);
+}
+
+.art-placeholder .art-num {
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold, #ffcf5c);
+}
+
+.art-placeholder p {
+  margin: 0;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  border: 1px solid var(--blue, #38e1ff);
+  color: var(--blue, #38e1ff);
+  white-space: nowrap;
+}
+
+.status-pill.is-waiting {
+  border-color: var(--gold, #ffcf5c);
+  color: var(--gold, #ffcf5c);
+}
+
+.resume-card[aria-disabled="true"] .btn {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue, #38e1ff);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art-placeholder,
+  .user-card,
+  .portfolio-card {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Portfolio hero: compact, no 92vh empty stage */
+.hero.hero-full { min-height: auto; padding: 3rem 0 2.5rem; }
+.hero h1 { overflow-wrap: break-word; }
+.hero-actions .btn { max-width: 100%; white-space: normal; text-align: center; }
+@media (max-width: 560px) {
+  .user-directory, .portfolio-grid, .art-grid { grid-template-columns: 1fr; }
+  .hero.hero-full { padding: 2rem 0 1.6rem; }
+}

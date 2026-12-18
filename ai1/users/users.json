@@ -1,0 +1,21 @@
+[
+  {
+    "slug": "kevin-muiruri",
+    "name": "Kevin Muiruri",
+    "location": "Kenya",
+    "portfolios": [
+      {
+        "type": "art",
+        "title": "Art Portfolio",
+        "path": "kevin-muiruri/portfolios/art/",
+        "status": "placeholder-awaiting-files"
+      },
+      {
+        "type": "programming",
+        "title": "Programming Portfolio",
+        "path": "kevin-muiruri/portfolios/programming/",
+        "status": "awaiting-files"
+      }
+    ]
+  }
+]

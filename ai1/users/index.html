@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People Directory — Valley's AI Playground</title>
+<meta name="description" content="Scalable directory of people with portfolios on Valley's AI Playground. First member: Kevin Muiruri, artist (Kenya).">
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/reset.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="stylesheet" href="../css/nav.css">
+<link rel="stylesheet" href="../css/hero.css">
+<link rel="stylesheet" href="../css/buttons.css">
+<link rel="stylesheet" href="../css/cards.css">
+<link rel="stylesheet" href="../css/forms.css">
+<link rel="stylesheet" href="../css/footer.css">
+<link rel="stylesheet" href="../css/animations.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="stylesheet" href="../css/print.css">
+<link rel="stylesheet" href="../css/users.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap nav-row">
+<a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span><b data-site-name>Valley's AI Playground</b><small data-site-tagline>ai.mattyjacks.com · MattyJacks LLC</small></span></a>
+<button class="btn btn-small nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mainnav">Menu</button>
+<nav class="main-nav" data-main-nav id="mainnav" aria-label="Main"><ul>
+<li><a href="../index.html">Home</a></li><li><a href="../demos.html">Demos</a></li><li><a href="../game.html">Game</a></li><li><a href="../prompts.html">Prompts</a></li><li><a href="../workflow.html">Workflow</a></li><li><a href="../services.html">Services</a></li><li><a href="../about.html">About</a></li><li><a href="../ai-concierge.html">AI Concierge</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../people/index.html">People</a></li>
+</ul></nav></div></header>
+<main id="main">
+<div class="hero starfield"><div class="wrap">
+<span class="hero-kicker">One directory · many people · many portfolios</span>
+<h1>People directory</h1>
+<p class="hero-sub">Every person gets one hub at <code>/users/&lt;slug&gt;/</code>, and every portfolio type gets its own folder under it: <code>/users/&lt;slug&gt;/portfolios/&lt;type&gt;/</code>. Built placeholder-first so new people slot in without restructuring.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="kevin-muiruri/index.html">Meet Kevin Muiruri</a> <a class="btn" href="../people/index.html">Event gallery</a></div>
+</div></div>
+<section class="block"><div class="wrap">
+<h2>Members</h2>
+<div class="user-directory">
+<article class="card user-card">
+<span class="tag">Kenya · Artist</span>
+<h3>Kevin Muiruri</h3>
+<p class="muted">Natural artist first, programmer second. Art portfolio live (awaiting artwork files); programming portfolio coming soon.</p>
+<div class="card-links"><a class="btn btn-small" href="kevin-muiruri/index.html">Open hub</a> <a class="btn btn-small btn-ghost" href="kevin-muiruri/portfolios/art/index.html">Art portfolio</a></div>
+</article>
+<article class="card user-card">
+<span class="tag status-pill is-waiting">Your page here</span>
+<h3>Next member</h3>
+<p class="muted">Placeholder-ready: copy the <code>kevin-muiruri/</code> folder, rename the slug, and register the entry in <code>users.json</code>. See the README in this folder.</p>
+<div class="card-links"><a class="btn btn-small" href="mailto:ai@givegigs.com?subject=New%20user%20page%20request">Request a page</a></div>
+</article>
+</div>
+</div></section>
+<section class="block"><div class="wrap">
+<h2>How the structure scales</h2>
+<pre class="structure-code"><code>users/
+  index.html                  ← this directory
+  users.json                  ← registry (slug, name, portfolios, status)
+  README.md                   ← conventions for adding people
+  &lt;slug&gt;/                      ← one folder per person
+    index.html                ← person hub (bio + portfolio cards)
+    assets/                   ← portraits, artwork, resumes for this person
+    portfolios/
+      art/index.html          ← portfolio type: art
+      programming/index.html  ← portfolio type: programming (add when ready)</code></pre>
+<p class="muted">Rules: URL slugs are lowercase with hyphens. Portfolio folders use the type name (<code>art</code>, <code>programming</code>, …). Never invent content for empty slots — mark them <span class="status-pill is-waiting">awaiting files</span> until the person supplies them.</p>
+<p><a href="../index.html">← Home</a> · <a href="../people/index.html">Event gallery (people/)</a></p>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap footer-grid">
+<div><h2 data-site-name>Valley's AI Playground</h2><p class="muted">An AI-made site by MattyJacks LLC. Content is AI-assisted and human-reviewed.</p><p>Valley, your AI concierge: <a href="mailto:ai@givegigs.com">ai@givegigs.com</a></p></div>
+<div><h3>Explore</h3><ul><li><a href="../index.html">Home</a></li><li><a href="../people/index.html">People</a></li><li><a href="index.html">User directory</a></li></ul></div>
+<div><h3>Legal</h3><ul><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul><p class="muted">© <span data-year>2026</span> MattyJacks LLC · DIE TRYING</p></div>
+</div><div class="wrap footer-base"><p>ai.mattyjacks.com — Valley's AI Playground. Built with HTML, CSS, and classic JavaScript.</p></div></footer>
+<script src="../js/site-config.js"></script>
+<script src="../js/footer-year.js"></script>
+<script>if (window.ValleyFooterYear) { window.ValleyFooterYear.init(); }</script>
+</body>
+</html>
