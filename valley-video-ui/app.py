@@ -3,6 +3,11 @@
 Stdlib only. Binds 127.0.0.1 only. Talks to ComfyUI at 127.0.0.1:8188
 on the same machine (matt-pc). No cloud calls, no spend, nothing public.
 
+Features: single renders, batch renders (many prompts, seed variations,
+queued sequentially on the one GPU, pause/cancel pending), real per-job
+progress from the ComfyUI websocket (KSampler step value/max) with a
+time-based estimate fallback, overall batch progress bar, batch gallery.
+
 Run:  py -3.13 app.py            (then open http://127.0.0.1:8777)
 Env:  VALLEY_VIDEO_PORT, COMFYUI_BASE, COMFYUI_OUTPUT
 """
@@ -10,6 +15,9 @@ import base64
 import json
 import os
 import re
+import socket
+import struct
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -24,6 +32,8 @@ COMFY = os.environ.get("COMFYUI_BASE", "http://127.0.0.1:8188").rstrip("/")
 OUTPUT_DIR = Path(os.environ.get("COMFYUI_OUTPUT", r"C:\AI\ComfyUI\output"))
 HERE = Path(__file__).resolve().parent
 JOBS_FILE = HERE / "jobs.json"
+STATE_FILE = HERE / "state.json"
+CLIENT_ID = "valley-video-ui-" + uuid.uuid4().hex[:12]
 
 RESOLUTIONS = {
     "480x832": (480, 832),
@@ -38,6 +48,14 @@ DEFAULT_NEGATIVE = (
     "jpeg artifacts, cluttered background"
 )
 MAX_IMAGE_BYTES = 20 * 1024 * 1024
+MAX_BATCH_JOBS = 100
+MAX_BATCH_LINES = 50
+MAX_VARIATIONS = 20
+
+LOCK = threading.RLock()
+LIVE = {}          # prompt_id -> {step, step_max, node, updated, phase}
+WS_CONNECTED = {"ok": False}
+STATE = {"paused": False, "paused_batches": []}
 
 
 def frames_for_seconds(seconds):
@@ -91,6 +109,64 @@ def validate(payload):
     }, None
 
 
+def expand_batch(payload):
+    """Expand a batch request into a list of clean job dicts.
+
+    Accepts prompts_text (one prompt per line) or prompts (list).
+    variations = renders per prompt. seed_mode: increment, random, fixed.
+    Returns (jobs, error).
+    """
+    if not payload.get("attest_adult_fictional"):
+        return None, "Attestation required: adult fictional characters only."
+    prompts = payload.get("prompts")
+    if not prompts:
+        text = str(payload.get("prompts_text", ""))
+        prompts = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    prompts = [str(p).strip() for p in prompts if str(p).strip()]
+    if not prompts:
+        return None, "Paste at least one prompt, one per line."
+    if len(prompts) > MAX_BATCH_LINES:
+        return None, f"Too many prompt lines ({MAX_BATCH_LINES} max)."
+    try:
+        variations = int(payload.get("variations", 1))
+    except (TypeError, ValueError):
+        return None, "Variations must be a number."
+    if not (1 <= variations <= MAX_VARIATIONS):
+        return None, f"Variations must be 1 to {MAX_VARIATIONS}."
+    total = len(prompts) * variations
+    if total > MAX_BATCH_JOBS:
+        return None, (f"Batch too big: {total} videos "
+                      f"({MAX_BATCH_JOBS} max per batch).")
+    seed_mode = str(payload.get("seed_mode", "increment"))
+    if seed_mode not in ("increment", "random", "fixed"):
+        return None, "Seed mode must be increment, random or fixed."
+    base_seed_raw = payload.get("seed", 42)
+    jobs = []
+    index = 0
+    for prompt in prompts:
+        for v in range(variations):
+            one = dict(payload)
+            one["prompt"] = prompt
+            if seed_mode == "random":
+                one["seed"] = -1
+            elif seed_mode == "fixed":
+                one["seed"] = base_seed_raw
+            else:  # increment from base, wrapping the int32 seed space
+                try:
+                    base = int(base_seed_raw)
+                except (TypeError, ValueError):
+                    return None, "Seed must be a number."
+                one["seed"] = (base + index) % 2_147_483_647 if base >= 0 else -1
+            clean, err = validate(one)
+            if err:
+                return None, err
+            if seed_mode == "random":
+                clean["seed"] = uuid.uuid4().int % 2_147_483_647
+            jobs.append(clean)
+            index += 1
+    return jobs, None
+
+
 def build_workflow(clean):
     width, height = RESOLUTIONS[clean["resolution"]]
     latent = {
@@ -130,6 +206,92 @@ def build_workflow(clean):
     return wf
 
 
+def est_seconds(clean):
+    """Rough render time estimate, calibrated on the Dec 19 test:
+    20 steps, 480x832, 49 frames sampled in about 93s warm, plus load."""
+    width, height = RESOLUTIONS.get(clean.get("resolution", "480x832"), (480, 832))
+    frames = frames_for_seconds(clean.get("seconds", 2))
+    scale = (width * height / (480 * 832)) * (frames / 49)
+    return 30 + clean.get("steps", 20) * 4.65 * scale
+
+
+def job_progress(job, live=None, now=None):
+    """Percent, phase, step and ETA for one job. Live websocket step data
+    wins; otherwise a labelled time estimate."""
+    now = now or time.time()
+    state = job.get("state", "waiting")
+    out = {"percent": 0, "phase": state, "step": None, "step_max": None,
+           "eta_seconds": None, "source": "state"}
+    if state == "done":
+        out.update(percent=100, phase="done", eta_seconds=0)
+        return out
+    if state in ("cancelled", "error"):
+        out.update(percent=0, phase=state)
+        return out
+    if state == "waiting":
+        out.update(percent=0, phase="waiting in batch queue")
+        return out
+    # running or queued inside ComfyUI
+    live = live or {}
+    step, step_max = live.get("step"), live.get("step_max")
+    node = str(live.get("node") or "")
+    if step is not None and step_max:
+        frac = max(0.0, min(1.0, step / step_max))
+        out.update(percent=round(10 + 80 * frac, 1), phase="sampling",
+                   step=step, step_max=step_max, source="live",
+                   eta_seconds=int(max(0, (step_max - step)) *
+                                   est_seconds(job) / max(1, job.get("steps", 20))))
+        return out
+    if node in ("10",):
+        out.update(percent=92, phase="decoding", source="live", eta_seconds=20)
+        return out
+    if node in ("11", "12"):
+        out.update(percent=96, phase="saving video", source="live", eta_seconds=10)
+        return out
+    if node:
+        out.update(percent=5, phase="loading model and encoding",
+                   source="live", eta_seconds=int(est_seconds(job)))
+        return out
+    started = job.get("started_at") or job.get("queued_at") or now
+    elapsed = max(0, now - started)
+    expected = est_seconds(job)
+    out.update(percent=round(min(90.0, elapsed / expected * 90), 1),
+               phase="rendering (estimate)", source="estimate",
+               eta_seconds=int(max(0, expected - elapsed)))
+    return out
+
+
+def batch_summaries(jobs, live_map=None, now=None):
+    """Overall progress per batch, newest batch first."""
+    live_map = live_map or {}
+    groups = {}
+    order = []
+    for job in jobs:
+        bid = job.get("batch_id") or job.get("id") or "single"
+        if bid not in groups:
+            groups[bid] = []
+            order.append(bid)
+        groups[bid].append(job)
+    summaries = []
+    for bid in order:
+        members = groups[bid]
+        active = [j for j in members if j.get("state") != "cancelled"]
+        pcts = [job_progress(j, live_map.get(str(j.get("prompt_id"))), now)["percent"]
+                for j in active]
+        counts = {}
+        for j in members:
+            counts[j.get("state", "waiting")] = counts.get(j.get("state", "waiting"), 0) + 1
+        summaries.append({
+            "batch_id": bid,
+            "total": len(members),
+            "counts": counts,
+            "percent": round(sum(pcts) / len(pcts), 1) if pcts else 100,
+            "queued_at": max(j.get("queued_at", 0) for j in members),
+        })
+    summaries.sort(key=lambda s: s["queued_at"], reverse=True)
+    return summaries
+
+
 def comfy_get(path, timeout=15):
     with urllib.request.urlopen(COMFY + path, timeout=timeout) as r:
         return json.load(r)
@@ -162,15 +324,99 @@ def comfy_upload_image(filename, data):
 
 def load_jobs():
     try:
-        return json.loads(JOBS_FILE.read_text(encoding="utf-8"))
+        jobs = json.loads(JOBS_FILE.read_text(encoding="utf-8"))
     except Exception:
         return []
+    migrated = False
+    for job in jobs:  # migrate pre-batch job records
+        if "id" not in job:
+            migrated = True
+        job.setdefault("id", uuid.uuid4().hex[:12])
+        job.setdefault("batch_id", job["id"])
+        job.setdefault("batch_index", 0)
+        job.setdefault("batch_total", 1)
+        if job.get("state") == "queued":
+            job["state"] = "running"
+    if migrated:
+        try:
+            save_jobs(jobs)
+        except Exception:
+            pass
+    return jobs
 
 
-def save_job(job):
-    jobs = load_jobs()
-    jobs.insert(0, job)
-    JOBS_FILE.write_text(json.dumps(jobs[:100], indent=2), encoding="utf-8")
+def save_jobs(jobs):
+    JOBS_FILE.write_text(json.dumps(jobs[:500], indent=2), encoding="utf-8")
+
+
+def load_state():
+    try:
+        saved = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+        STATE["paused"] = bool(saved.get("paused"))
+        STATE["paused_batches"] = list(saved.get("paused_batches", []))
+    except Exception:
+        pass
+
+
+def save_state():
+    STATE_FILE.write_text(json.dumps(STATE, indent=2), encoding="utf-8")
+
+
+def enqueue(clean_list, batch_id=None):
+    """Append jobs to the local sequential queue. Returns the batch id.
+    The dispatcher sends them to ComfyUI one at a time, after whatever
+    is already rendering, so pause and cancel pending really work."""
+    batch_id = batch_id or uuid.uuid4().hex[:12]
+    with LOCK:
+        jobs = load_jobs()
+        now = int(time.time())
+        for i, clean in enumerate(clean_list):
+            jobs.insert(0, {
+                "id": uuid.uuid4().hex[:12],
+                "batch_id": batch_id,
+                "batch_index": i,
+                "batch_total": len(clean_list),
+                "prompt_id": None,
+                "state": "waiting",
+                "queued_at": now,
+                "started_at": None,
+                "finished_at": None,
+                "output": None,
+                "error": None,
+                **clean,
+            })
+        save_jobs(jobs)
+    return batch_id
+
+
+def cancel_pending(batch_id=None, job_id=None):
+    """Cancel waiting jobs, plus any already pending inside ComfyUI.
+    A running render is never interrupted here. Returns count cancelled."""
+    cancelled = 0
+    comfy_delete = []
+    with LOCK:
+        jobs = load_jobs()
+        for job in jobs:
+            if batch_id and job.get("batch_id") != batch_id:
+                continue
+            if job_id and job.get("id") != job_id:
+                continue
+            if job.get("state") == "waiting":
+                job["state"] = "cancelled"
+                job["finished_at"] = int(time.time())
+                cancelled += 1
+            elif job.get("state") == "queued" and job.get("prompt_id"):
+                comfy_delete.append(str(job["prompt_id"]))
+                job["state"] = "cancelled"
+                job["finished_at"] = int(time.time())
+                cancelled += 1
+        save_jobs(jobs)
+    if comfy_delete:
+        try:
+            comfy_post_json("/queue", {"delete": comfy_delete}, timeout=15)
+        except Exception:
+            pass
+    return cancelled
 
 
 def gallery_items(limit=60):
@@ -184,6 +430,231 @@ def gallery_items(limit=60):
             items.append({"name": p.name, "bytes": st.st_size,
                           "mtime": int(st.st_mtime)})
     return items
+
+
+# --- ComfyUI websocket progress (stdlib client, no installs) ---
+
+def _ws_connect():
+    parsed = urlparse(COMFY)
+    host = parsed.hostname or "127.0.0.1"
+    port = parsed.port or 8188
+    sock = socket.create_connection((host, port), timeout=15)
+    key = base64.b64encode(uuid.uuid4().bytes).decode()
+    req = (f"GET /ws?clientId={CLIENT_ID} HTTP/1.1\r\n"
+           f"Host: {host}:{port}\r\n"
+           "Upgrade: websocket\r\nConnection: Upgrade\r\n"
+           f"Sec-WebSocket-Key: {key}\r\nSec-WebSocket-Version: 13\r\n\r\n")
+    sock.sendall(req.encode())
+    buf = b""
+    while b"\r\n\r\n" not in buf:
+        chunk = sock.recv(4096)
+        if not chunk:
+            raise ConnectionError("websocket handshake closed")
+        buf += chunk
+    head, rest = buf.split(b"\r\n\r\n", 1)
+    if b" 101" not in head.split(b"\r\n")[0]:
+        raise ConnectionError("websocket handshake refused: " +
+                              head.split(b"\r\n")[0].decode(errors="replace"))
+    sock.settimeout(90)
+    return sock, rest
+
+
+def _ws_send_frame(sock, opcode, payload=b""):
+    mask = uuid.uuid4().bytes[:4]
+    header = bytes([0x80 | opcode])
+    length = len(payload)
+    if length < 126:
+        header += bytes([0x80 | length])
+    elif length < 65536:
+        header += bytes([0x80 | 126]) + struct.pack(">H", length)
+    else:
+        header += bytes([0x80 | 127]) + struct.pack(">Q", length)
+    masked = bytes(b ^ mask[i % 4] for i, b in enumerate(payload))
+    sock.sendall(header + mask + masked)
+
+
+def _ws_frames(buf):
+    """Return ([(opcode, payload, fin)], leftover) for complete frames."""
+    frames = []
+    while True:
+        if len(buf) < 2:
+            return frames, buf
+        fin_op, b1 = buf[0], buf[1]
+        opcode = fin_op & 0x0F
+        length = b1 & 0x7F
+        offset = 2
+        if length == 126:
+            if len(buf) < offset + 2:
+                return frames, buf
+            length = struct.unpack(">H", buf[offset:offset + 2])[0]
+            offset += 2
+        elif length == 127:
+            if len(buf) < offset + 8:
+                return frames, buf
+            length = struct.unpack(">Q", buf[offset:offset + 8])[0]
+            offset += 8
+        if b1 & 0x80:  # masked (servers should not, handle anyway)
+            if len(buf) < offset + 4:
+                return frames, buf
+            mask = buf[offset:offset + 4]
+            offset += 4
+        else:
+            mask = None
+        if len(buf) < offset + length:
+            return frames, buf
+        payload = buf[offset:offset + length]
+        if mask:
+            payload = bytes(b ^ mask[i % 4] for i, b in enumerate(payload))
+        buf = buf[offset + length:]
+        frames.append((opcode, payload, bool(fin_op & 0x80)))
+
+
+def handle_ws_message(msg):
+    mtype = msg.get("type")
+    data = msg.get("data") or {}
+    pid = str(data.get("prompt_id") or "")
+    if not pid:
+        return
+    with LOCK:
+        entry = LIVE.setdefault(pid, {})
+        entry["updated"] = time.time()
+        if mtype == "progress":
+            entry["step"] = data.get("value")
+            entry["step_max"] = data.get("max")
+            entry["node"] = str(data.get("node") or "9")
+        elif mtype == "executing":
+            entry["node"] = str(data.get("node") or "")
+        elif mtype in ("execution_success", "execution_error",
+                       "execution_interrupted"):
+            entry["node"] = ""
+            entry["finished"] = mtype
+
+
+def ws_loop():
+    while True:
+        try:
+            sock, buf = _ws_connect()
+            WS_CONNECTED["ok"] = True
+            fragments = b""
+            while True:
+                frames, buf = _ws_frames(buf)
+                for opcode, payload, fin in frames:
+                    if opcode == 9:      # ping -> pong
+                        _ws_send_frame(sock, 10, payload)
+                    elif opcode == 8:    # close
+                        raise ConnectionError("websocket closed by ComfyUI")
+                    elif opcode in (0, 1, 2):
+                        fragments += payload
+                        if fin:
+                            try:
+                                handle_ws_message(json.loads(fragments))
+                            except Exception:
+                                pass
+                            fragments = b""
+                chunk = sock.recv(65536)
+                if not chunk:
+                    raise ConnectionError("websocket stream ended")
+                buf += chunk
+        except Exception:
+            WS_CONNECTED["ok"] = False
+            time.sleep(5)
+
+
+# --- sequential dispatcher + state sync ---
+
+def sync_jobs():
+    """Refresh dispatched jobs from ComfyUI queue/history. Returns the
+    ComfyUI queue dict, or None if ComfyUI is unreachable."""
+    try:
+        queue = comfy_get("/queue", timeout=8)
+    except Exception:
+        return None
+    running_ids = {str(x[1]) for x in queue.get("queue_running", []) if len(x) > 1}
+    pending_ids = {str(x[1]) for x in queue.get("queue_pending", []) if len(x) > 1}
+    with LOCK:
+        jobs = load_jobs()
+        changed = False
+        for job in jobs:
+            pid = str(job.get("prompt_id") or "")
+            if not pid or job.get("state") not in ("running", "queued"):
+                continue
+            if pid in running_ids:
+                if job["state"] != "running":
+                    job["state"] = "running"
+                    changed = True
+            elif pid in pending_ids:
+                if job["state"] != "queued":
+                    job["state"] = "queued"
+                    changed = True
+            else:
+                try:
+                    hist = comfy_get(f"/history/{pid}", timeout=8)
+                except Exception:
+                    continue
+                if pid in hist:
+                    entry = hist[pid]
+                    status = entry.get("status", {})
+                    job["finished_at"] = int(time.time())
+                    if status.get("status_str") == "error":
+                        job["state"] = "error"
+                        job["error"] = "ComfyUI reported an execution error."
+                    else:
+                        job["state"] = "done"
+                        for node_out in (entry.get("outputs") or {}).values():
+                            for key in ("videos", "gifs", "images"):
+                                files = node_out.get(key) or []
+                                if files:
+                                    job["output"] = Path(
+                                        files[0].get("filename", "")).name
+                                    break
+                            if job["output"]:
+                                break
+                    changed = True
+        if changed:
+            save_jobs(jobs)
+    return queue
+
+
+def dispatcher_loop():
+    """Send waiting jobs to ComfyUI one at a time. Waits while any other
+    render is running or pending, so an in-progress render is never
+    interrupted and the GPU stays sequential."""
+    while True:
+        try:
+            queue = sync_jobs()
+            if queue is not None and not STATE["paused"]:
+                busy = bool(queue.get("queue_running") or
+                            queue.get("queue_pending"))
+                if not busy:
+                    with LOCK:
+                        jobs = load_jobs()
+                        waiting = [j for j in jobs
+                                   if j.get("state") == "waiting"
+                                   and j.get("batch_id") not in
+                                   STATE["paused_batches"]]
+                        waiting.sort(key=lambda j: (j.get("queued_at", 0),
+                                                    j.get("batch_index", 0)))
+                        nxt = waiting[0] if waiting else None
+                    if nxt:
+                        res = comfy_post_json("/prompt", {
+                            "prompt": build_workflow(nxt),
+                            "client_id": CLIENT_ID})
+                        pid = res.get("prompt_id")
+                        with LOCK:
+                            jobs = load_jobs()
+                            for job in jobs:
+                                if job.get("id") == nxt.get("id"):
+                                    if pid:
+                                        job["prompt_id"] = pid
+                                        job["state"] = "running"
+                                        job["started_at"] = int(time.time())
+                                    else:
+                                        job["state"] = "error"
+                                        job["error"] = f"ComfyUI rejected: {res}"
+                            save_jobs(jobs)
+        except Exception:
+            pass
+        time.sleep(2)
 
 
 PAGE = r"""<!doctype html>
@@ -209,12 +680,13 @@ textarea{min-height:96px;resize:vertical}
 button{background:#ff4fa3;color:#fff;border:0;border-radius:10px;padding:13px 18px;
 font:inherit;font-weight:700;cursor:pointer;width:100%;margin-top:18px}
 button:disabled{opacity:.45;cursor:not-allowed}
-button.ghost{background:#1a2250;width:auto;padding:8px 14px;margin:8px 0 0}
+button.ghost{background:#1a2250;width:auto;padding:8px 14px;margin:8px 8px 0 0}
+button.cyan{background:#0e5a73}
 .guard{background:#2a1030;border:1px solid #7a2b63;border-radius:10px;padding:12px;
 font-size:14px;line-height:1.5;margin-top:16px}
 .attest{display:flex;gap:10px;align-items:flex-start;font-weight:500}
 .attest input{width:auto;margin-top:4px}
-#status{white-space:pre-wrap;color:#b9c4ff;font-size:14px;margin-top:12px}
+#status,#batchStatus{white-space:pre-wrap;color:#b9c4ff;font-size:14px;margin-top:12px}
 .pill{display:inline-block;background:#1a2250;border:1px solid #33408a;border-radius:999px;
 padding:3px 12px;font-size:13px;margin-right:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
@@ -224,6 +696,12 @@ padding:3px 12px;font-size:13px;margin-right:8px}
 #preview{max-width:180px;border-radius:10px;margin-top:8px;display:none}
 h2{margin:0 0 12px;font-size:20px}
 .job{border-top:1px solid #26306b;padding:9px 0;font-size:14px;color:#dbe2ff}
+.bar{background:#0a0f2c;border:1px solid #33408a;border-radius:999px;height:16px;
+overflow:hidden;margin:6px 0 4px}
+.bar>div{height:100%;background:linear-gradient(90deg,#38e1ff,#ff4fa3);
+width:0%;transition:width .6s ease}
+.bar.big{height:22px}
+.meta{font-size:12px;color:#b9c4ff}
 footer{padding:0 28px 26px;color:#8b96d9;font-size:13px}
 </style></head><body>
 <header>
@@ -231,10 +709,12 @@ footer{padding:0 28px 26px;color:#8b96d9;font-size:13px}
 <div class="sub">MattyJacks x GiveGigs. Runs on your RTX 3060 through ComfyUI.
 No cloud filter, no per-render cost. DIE TRYING!!!</div>
 <div style="margin-top:10px"><span class="pill" id="comfyPill">ComfyUI: checking</span>
-<span class="pill" id="queuePill">Queue: -</span></div>
+<span class="pill" id="queuePill">Queue: -</span>
+<span class="pill" id="wsPill">Progress feed: checking</span></div>
 </header>
 <main>
-<section class="card">
+<section>
+<div class="card">
 <h2>Create a clip</h2>
 <label for="prompt">Prompt</label>
 <textarea id="prompt">A fictional adult woman, age 21, with long blonde hair and a black gaming headset smiles, blinks and talks to the camera like a lively streamer in a dark neon pink and cyan studio. Smooth natural motion, cinematic lighting.</textarea>
@@ -277,19 +757,53 @@ share it. Localhost only: this page never leaves your PC.
 impersonate any real person.</span></label></div>
 <button id="queueBtn" type="button">Queue render</button>
 <div id="status"></div>
+</div>
+<div class="card" style="margin-top:20px">
+<h2>Batch: many videos at once</h2>
+<label for="batchPrompts">Prompts, one per line</label>
+<textarea id="batchPrompts" style="min-height:150px" placeholder="One prompt per line. Each line becomes a video. Uses the settings and start image above."></textarea>
+<div class="row">
+<div><label for="variations">Variations per prompt</label>
+<input type="number" id="variations" min="1" max="20" value="1"></div>
+<div><label for="seedMode">Seed mode</label>
+<select id="seedMode">
+<option value="increment" selected>Increment from seed above</option>
+<option value="random">Random every video</option>
+<option value="fixed">Same seed every video</option>
+</select></div>
+</div>
+<div class="meta" id="batchCount" style="margin-top:8px"></div>
+<button class="cyan" id="batchBtn" type="button">Queue batch</button>
+<div>
+<button class="ghost" id="pauseBtn" type="button">Pause queue</button>
+<button class="ghost" id="resumeBtn" type="button">Resume queue</button>
+<button class="ghost" id="cancelBtn" type="button">Cancel pending batch</button>
+</div>
+<div id="batchStatus"></div>
+</div>
 </section>
 <section>
-<div class="card"><h2>Queue and jobs</h2><div id="jobs">No jobs queued from this page yet.</div></div>
+<div class="card"><h2>Batch progress</h2>
+<div id="batchProgress">No batch yet. Queue a batch and watch it here.</div></div>
+<div class="card" style="margin-top:20px"><h2>Queue and jobs</h2>
+<div id="jobs">No jobs queued from this page yet.</div></div>
+<div class="card" style="margin-top:20px"><h2>Batch gallery</h2>
+<div class="grid" id="batchGallery">Finished batch videos land here.</div></div>
 <div class="card" style="margin-top:20px"><h2>Gallery</h2>
 <div class="grid" id="gallery">Loading gallery.</div></div>
 </section>
 </main>
 <footer>Valley Video UI - Wan 2.2 TI2V-5B in ComfyUI at 127.0.0.1:8188.
-One big GPU job at a time: do not run Qwen voice generation while a render runs.
+One big GPU job at a time: batches render sequentially, and a render already
+running is never interrupted. Pause and cancel only affect pending videos.
 First render after a ComfyUI restart pays the model load cost.</footer>
 <script>
 const $=id=>document.getElementById(id);
-let imageData=null,imageName=null;
+let imageData=null,imageName=null,latestBatch=null;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",
+  ">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtEta=s=>s==null?"":(s>=60?("about "+Math.ceil(s/60)+" min left")
+  :("about "+Math.max(1,Math.round(s))+" sec left"));
 $("image").addEventListener("change",e=>{
   const f=e.target.files[0]; if(!f)return;
   imageName=f.name;
@@ -299,16 +813,63 @@ $("image").addEventListener("change",e=>{
 });
 $("clearImage").onclick=()=>{imageData=null;imageName=null;$("image").value="";
   $("preview").style.display="none";};
+function settings(){
+  return {negative:$("negative").value,
+    seconds:parseFloat($("seconds").value),resolution:$("resolution").value,
+    steps:parseInt($("steps").value),seed:parseInt($("seed").value),
+    cfg:parseFloat($("cfg").value),attest_adult_fictional:$("attest").checked,
+    image_name:imageName,image_base64:imageData};
+}
+function batchTotal(){
+  const lines=$("batchPrompts").value.split("\n").filter(x=>x.trim()).length;
+  const v=parseInt($("variations").value)||1;
+  $("batchCount").textContent=lines?("That is "+lines+" prompt(s) x "+v+
+    " variation(s) = "+(lines*v)+" video(s), rendered one at a time."):"";
+}
+$("batchPrompts").addEventListener("input",batchTotal);
+$("variations").addEventListener("input",batchTotal);
+async function post(path,body){
+  const r=await fetch(path,{method:"POST",
+    headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  return [r,await r.json()];
+}
 async function refresh(){
   try{
     const s=await (await fetch("/api/status")).json();
     $("comfyPill").textContent=s.comfy_ok?("ComfyUI: up ("+s.version+")"):"ComfyUI: DOWN";
-    $("queuePill").textContent="Queue: "+s.running+" running, "+s.pending+" pending";
+    $("queuePill").textContent="Queue: "+s.running+" running, "+s.pending+
+      " pending"+(s.paused?", PAUSED":"");
+    $("wsPill").textContent="Progress feed: "+(s.ws_ok?"live":"estimate mode");
+    const batches=s.batches||[];
+    latestBatch=batches.length?batches[0].batch_id:null;
+    $("batchProgress").innerHTML=batches.length?batches.slice(0,3).map(b=>{
+      const c=b.counts||{};
+      const bits=Object.keys(c).map(k=>c[k]+" "+k).join(", ");
+      return '<div class="job"><strong>Batch '+esc(b.batch_id)+'</strong> - '+
+        b.total+" video(s): "+esc(bits)+
+        '<div class="bar big"><div style="width:'+b.percent+'%"></div></div>'+
+        '<div class="meta">Overall '+b.percent+"% complete</div></div>";
+    }).join(""):"No batch yet. Queue a batch and watch it here.";
     const jobs=s.jobs||[];
-    $("jobs").innerHTML=jobs.length?jobs.map(j=>
-      '<div class="job"><strong>'+j.state+'</strong> - '+j.resolution+', '+
-      j.seconds+'s, '+j.steps+' steps, seed '+j.seed+'<br>'+j.prompt.slice(0,140)+
-      '</div>').join(""):"No jobs queued from this page yet.";
+    $("jobs").innerHTML=jobs.length?jobs.map(j=>{
+      const p=j.progress||{percent:0,phase:j.state};
+      const step=(p.step!=null)?(" step "+p.step+" of "+p.step_max):"";
+      return '<div class="job"><strong>'+esc(j.state)+'</strong> - '+
+        esc(j.resolution)+", "+j.seconds+"s, "+j.steps+" steps, seed "+j.seed+
+        (j.batch_total>1?(" - batch "+(j.batch_index+1)+" of "+j.batch_total):"")+
+        '<div class="bar"><div style="width:'+p.percent+'%"></div></div>'+
+        '<div class="meta">'+p.percent+"% - "+esc(p.phase)+step+
+        (p.eta_seconds?" - "+fmtEta(p.eta_seconds):"")+
+        (p.source==="estimate"?" (time estimate)":"")+"</div>"+
+        esc(j.prompt.slice(0,140))+"</div>";
+    }).join(""):"No jobs queued from this page yet.";
+    const done=jobs.filter(j=>j.state==="done"&&j.output);
+    $("batchGallery").innerHTML=done.length?done.map(j=>{
+      const src="/media/"+encodeURIComponent(j.output);
+      return "<figure><video src=\""+src+"\" controls preload=\"metadata\"></video>"+
+        "<figcaption>Batch "+esc(j.batch_id)+" #"+(j.batch_index+1)+"<br>"+
+        esc(j.prompt.slice(0,110))+"<br>"+esc(j.output)+"</figcaption></figure>";
+    }).join(""):"Finished batch videos land here.";
   }catch(e){$("comfyPill").textContent="ComfyUI: unreachable";}
   try{
     const g=await (await fetch("/api/gallery")).json();
@@ -317,7 +878,7 @@ async function refresh(){
       const media=i.name.endsWith(".mp4")||i.name.endsWith(".webm")
         ?'<video src="'+src+'" controls preload="metadata"></video>'
         :'<img src="'+src+'" alt="">';
-      return "<figure>"+media+"<figcaption>"+i.name+" ("+
+      return "<figure>"+media+"<figcaption>"+esc(i.name)+" ("+
         Math.round(i.bytes/1024)+" KB)</figcaption></figure>";
     }).join(""):"No clips in the ComfyUI output folder yet.";
   }catch(e){}
@@ -325,25 +886,64 @@ async function refresh(){
 $("queueBtn").onclick=async()=>{
   const btn=$("queueBtn");btn.disabled=true;
   $("status").textContent="Queueing.";
-  const body={prompt:$("prompt").value,negative:$("negative").value,
-    seconds:parseFloat($("seconds").value),resolution:$("resolution").value,
-    steps:parseInt($("steps").value),seed:parseInt($("seed").value),
-    cfg:parseFloat($("cfg").value),attest_adult_fictional:$("attest").checked,
-    image_name:imageName,image_base64:imageData};
   try{
-    const r=await fetch("/api/queue",{method:"POST",
-      headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
-    const j=await r.json();
+    const [r,j]=await post("/api/queue",
+      Object.assign({prompt:$("prompt").value},settings()));
     $("status").textContent=r.ok
-      ?("Queued. Prompt ID "+j.prompt_id+". A 2 second draft took about 6 minutes "+
-        "including model load on this PC. Watch the queue and gallery.")
+      ?("Queued as batch "+j.batch_id+". It renders after anything already "+
+        "running. Watch the progress bar.")
       :("Error: "+(j.error||r.status));
   }catch(e){$("status").textContent="Error: "+e;}
   btn.disabled=false;refresh();
 };
-refresh();setInterval(refresh,8000);
+$("batchBtn").onclick=async()=>{
+  const btn=$("batchBtn");btn.disabled=true;
+  $("batchStatus").textContent="Queueing batch.";
+  try{
+    const [r,j]=await post("/api/batch",Object.assign({
+      prompts_text:$("batchPrompts").value,
+      variations:parseInt($("variations").value),
+      seed_mode:$("seedMode").value},settings()));
+    $("batchStatus").textContent=r.ok
+      ?("Batch "+j.batch_id+" queued: "+j.count+" video(s), sequential. "+
+        "Pause or cancel pending any time.")
+      :("Error: "+(j.error||r.status));
+  }catch(e){$("batchStatus").textContent="Error: "+e;}
+  btn.disabled=false;refresh();
+};
+$("pauseBtn").onclick=async()=>{await post("/api/pause",{paused:true});
+  $("batchStatus").textContent="Queue paused. The running render finishes; "+
+    "pending videos wait.";refresh();};
+$("resumeBtn").onclick=async()=>{await post("/api/pause",{paused:false});
+  $("batchStatus").textContent="Queue resumed.";refresh();};
+$("cancelBtn").onclick=async()=>{
+  if(!latestBatch){$("batchStatus").textContent="No batch to cancel.";return;}
+  const [r,j]=await post("/api/cancel",{batch_id:latestBatch});
+  $("batchStatus").textContent=r.ok
+    ?("Cancelled "+j.cancelled+" pending video(s). Running render untouched.")
+    :("Error: "+(j.error||r.status));
+  refresh();};
+refresh();setInterval(refresh,2000);
 </script></body></html>
 """.replace("__NEGATIVE__", DEFAULT_NEGATIVE)
+
+
+
+def prepare_image(payload, clean_list):
+    """Upload the optional start image once, share it across the batch.
+    Returns an error string or None."""
+    if payload.get("image_base64") and clean_list and clean_list[0]["image_name"]:
+        raw = str(payload["image_base64"])
+        if "," in raw:
+            raw = raw.split(",", 1)[1]
+        data = base64.b64decode(raw)
+        if len(data) > MAX_IMAGE_BYTES:
+            return "image over 20 MB"
+        up = comfy_upload_image(clean_list[0]["image_name"], data)
+        name = up.get("name", clean_list[0]["image_name"])
+        for clean in clean_list:
+            clean["image_name"] = name
+    return None
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -368,31 +968,31 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(data)
         elif path == "/api/status":
-            out = {"comfy_ok": False, "version": None, "running": 0,
-                   "pending": 0, "jobs": load_jobs()[:10]}
-            try:
-                stats = comfy_get("/system_stats", timeout=8)
-                out["comfy_ok"] = True
-                out["version"] = stats.get("system", {}).get("comfyui_version")
-                q = comfy_get("/queue", timeout=8)
-                out["running"] = len(q.get("queue_running", []))
-                out["pending"] = len(q.get("queue_pending", []))
-                running_ids = {str(x[1]) for x in q.get("queue_running", []) if len(x) > 1}
-                pending_ids = {str(x[1]) for x in q.get("queue_pending", []) if len(x) > 1}
-                for job in out["jobs"]:
-                    pid = str(job.get("prompt_id", ""))
-                    if pid in running_ids:
-                        job["state"] = "running"
-                    elif pid in pending_ids:
-                        job["state"] = "pending"
-                    elif job.get("state") in ("running", "pending", "queued"):
-                        try:
-                            hist = comfy_get(f"/history/{pid}", timeout=8)
-                            job["state"] = "done" if pid in hist else "queued"
-                        except Exception:
-                            pass
-            except Exception as e:
-                out["error"] = str(e)
+            queue = sync_jobs()
+            with LOCK:
+                jobs = load_jobs()
+                live_map = dict(LIVE)
+            now = time.time()
+            shown = sorted(jobs, key=lambda j: (-j.get("queued_at", 0),
+                                                j.get("batch_index", 0)))[:60]
+            for job in shown:
+                job["progress"] = job_progress(
+                    job, live_map.get(str(job.get("prompt_id"))), now)
+            out = {"comfy_ok": queue is not None, "version": None,
+                   "running": 0, "pending": 0, "jobs": shown,
+                   "batches": batch_summaries(jobs, live_map, now)[:10],
+                   "paused": STATE["paused"],
+                   "paused_batches": STATE["paused_batches"],
+                   "ws_ok": WS_CONNECTED["ok"]}
+            if queue is not None:
+                out["running"] = len(queue.get("queue_running", []))
+                out["pending"] = len(queue.get("queue_pending", [])) + \
+                    sum(1 for j in jobs if j.get("state") == "waiting")
+                try:
+                    stats = comfy_get("/system_stats", timeout=8)
+                    out["version"] = stats.get("system", {}).get("comfyui_version")
+                except Exception:
+                    pass
             self.send_json(out)
         elif path == "/api/gallery":
             self.send_json({"items": gallery_items()})
@@ -413,13 +1013,14 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(data)
         elif path == "/api/health":
             self.send_json({"ok": True, "service": "valley-video-ui",
-                            "comfy": COMFY})
+                            "comfy": COMFY, "ws_ok": WS_CONNECTED["ok"],
+                            "paused": STATE["paused"]})
         else:
             self.send_json({"error": "not found"}, 404)
 
     def do_POST(self):
         path = urlparse(self.path).path
-        if path != "/api/queue":
+        if path not in ("/api/queue", "/api/batch", "/api/pause", "/api/cancel"):
             self.send_json({"error": "not found"}, 404)
             return
         try:
@@ -431,29 +1032,43 @@ class Handler(BaseHTTPRequestHandler):
         except Exception:
             self.send_json({"error": "bad JSON"}, 400)
             return
-        clean, err = validate(payload)
-        if err:
-            self.send_json({"error": err}, 400)
-            return
         try:
-            if payload.get("image_base64") and clean["image_name"]:
-                raw = str(payload["image_base64"])
-                if "," in raw:
-                    raw = raw.split(",", 1)[1]
-                data = base64.b64decode(raw)
-                if len(data) > MAX_IMAGE_BYTES:
-                    self.send_json({"error": "image over 20 MB"}, 413)
-                    return
-                up = comfy_upload_image(clean["image_name"], data)
-                clean["image_name"] = up.get("name", clean["image_name"])
-            res = comfy_post_json("/prompt", {"prompt": build_workflow(clean)})
-            pid = res.get("prompt_id")
-            if not pid:
-                self.send_json({"error": f"ComfyUI rejected: {res}"}, 502)
+            if path == "/api/pause":
+                with LOCK:
+                    batch_id = payload.get("batch_id")
+                    if batch_id:
+                        paused = set(STATE["paused_batches"])
+                        if payload.get("paused"):
+                            paused.add(str(batch_id))
+                        else:
+                            paused.discard(str(batch_id))
+                        STATE["paused_batches"] = sorted(paused)
+                    else:
+                        STATE["paused"] = bool(payload.get("paused"))
+                    save_state()
+                self.send_json({"ok": True, "paused": STATE["paused"],
+                                "paused_batches": STATE["paused_batches"]})
                 return
-            save_job({"prompt_id": pid, "state": "queued",
-                      "queued_at": int(time.time()), **clean})
-            self.send_json({"ok": True, "prompt_id": pid})
+            if path == "/api/cancel":
+                count = cancel_pending(batch_id=payload.get("batch_id"),
+                                       job_id=payload.get("job_id"))
+                self.send_json({"ok": True, "cancelled": count})
+                return
+            if path == "/api/batch":
+                clean_list, err = expand_batch(payload)
+            else:
+                clean, err = validate(payload)
+                clean_list = [clean] if clean else None
+            if err:
+                self.send_json({"error": err}, 400)
+                return
+            err = prepare_image(payload, clean_list)
+            if err:
+                self.send_json({"error": err}, 413)
+                return
+            batch_id = enqueue(clean_list)
+            self.send_json({"ok": True, "batch_id": batch_id,
+                            "count": len(clean_list)})
         except urllib.error.URLError as e:
             self.send_json({"error": f"ComfyUI unreachable at {COMFY}: {e}"}, 502)
         except Exception as e:
@@ -461,6 +1076,9 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
+    load_state()
+    threading.Thread(target=ws_loop, daemon=True).start()
+    threading.Thread(target=dispatcher_loop, daemon=True).start()
     server = ThreadingHTTPServer((HOST, PORT), Handler)
     print(f"Valley Video UI at http://{HOST}:{PORT} (ComfyUI {COMFY})", flush=True)
     server.serve_forever()

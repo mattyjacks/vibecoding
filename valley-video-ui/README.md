@@ -57,3 +57,26 @@ only, no push; autopush stays disabled).
 - `tests/test_app.py` - workflow, validation, guardrail and spelling tests.
 - `jobs.json` - created at runtime on matt-pc, queue history.
 - `screenshot.png` - verified UI screenshot, spelling checked.
+
+## Progress bars and batching (added Dec 19, 2026)
+
+- Per-job progress bar: real KSampler step value/max from the ComfyUI
+  websocket (`/ws?clientId=...`, stdlib client, auto-reconnect), mapped
+  to percent with loading, sampling, decoding and saving phases, step
+  count and ETA. If the websocket is down, a labelled time estimate
+  (calibrated on the Dec 19 test render) fills in.
+- Overall batch progress bar: average percent across the batch,
+  cancelled videos excluded, with done/running/waiting counts.
+- Batch card: paste many prompts, one per line (50 lines max),
+  variations per prompt (1 to 20), seed mode increment/random/fixed,
+  100 videos max per batch. Settings and start image come from the
+  Create card; the image uploads once and is shared.
+- Sequential GPU queue: jobs wait in the UI (`jobs.json`) and the
+  dispatcher sends one at a time to ComfyUI, only when ComfyUI is
+  idle, so a render already running is never interrupted.
+- Pause/resume queue (global or per batch via API) and cancel pending
+  batch videos; a running render is never interrupted by cancel.
+- Batch gallery: finished batch videos with batch id, index and prompt.
+- API: `POST /api/batch`, `POST /api/pause`, `POST /api/cancel`,
+  `GET /api/status` now carries per-job `progress`, `batches`
+  summaries, `paused` and `ws_ok`.
