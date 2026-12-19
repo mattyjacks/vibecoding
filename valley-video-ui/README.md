@@ -80,3 +80,25 @@ only, no push; autopush stays disabled).
 - API: `POST /api/batch`, `POST /api/pause`, `POST /api/cancel`,
   `GET /api/status` now carries per-job `progress`, `batches`
   summaries, `paused` and `ws_ok`.
+
+## Lip-sync: MuseTalk 1.5 (added Dec 19, 2026)
+
+- Why MuseTalk: MIT license, audio-driven mouth repaint on an existing
+  clip, about 7.6 GB VRAM in cited tests so it fits the RTX 3060 12GB.
+  LivePortrait needs a driving video, not audio, and its InsightFace
+  models are non-commercial. Wav2Lip is non-commercial and softer.
+  LatentSync 1.6 needs about 18 GB VRAM, too big for this card.
+- Install: `C:\AI\MuseTalk`, isolated Python 3.10 venv `.venv`,
+  torch 2.0.1 cu118, mmcv 2.0.1, mmdet 3.1.0, mmpose 1.1.0,
+  weights in `models/` (musetalkV15, sd-vae, whisper, dwpose,
+  syncnet, face-parse-bisent). Env overrides: `MUSETALK_DIR`,
+  `MUSETALK_PYTHON`.
+- Use: Lip-sync card in the UI. Pick a finished gallery clip, upload
+  voice audio (mp3/wav/m4a/ogg, Kyla or Kokoro or Qwen), optional
+  mouth shift (bbox_shift -20 to 20, default 0), attestation required.
+  `POST /api/lipsync` refuses while Wan is rendering or another
+  lip-sync runs (one GPU tenant). Result copies into the ComfyUI
+  output folder as `valley-lipsync-<id>.mp4` and shows in the gallery.
+  Status rides in `GET /api/status` as `lipsync` plus `musetalk`.
+- Mouth region is 256x256: best on a clear front-facing Valley clip.
+  Head motion and background come from the source clip.

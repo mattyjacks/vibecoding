@@ -3,7 +3,7 @@
 Stdlib only. Binds 127.0.0.1 only. Talks to ComfyUI at 127.0.0.1:8188
 on the same machine (matt-pc). No cloud calls, no spend, nothing public.
 
-Features: single renders, batch renders (many prompts, seed variations,
+Features: lip-sync (MuseTalk 1.5, optional audio plus video step), single renders, batch renders (many prompts, seed variations,
 queued sequentially on the one GPU, pause/cancel pending), real per-job
 progress from the ComfyUI websocket (KSampler step value/max) with a
 time-based estimate fallback, overall batch progress bar, batch gallery.
@@ -15,7 +15,9 @@ import base64
 import json
 import os
 import re
+import shutil
 import socket
+import subprocess
 import struct
 import threading
 import time
@@ -51,6 +53,13 @@ MAX_IMAGE_BYTES = 20 * 1024 * 1024
 MAX_BATCH_JOBS = 100
 MAX_BATCH_LINES = 50
 MAX_VARIATIONS = 20
+MUSETALK_DIR = Path(os.environ.get("MUSETALK_DIR", r"C:\AI\MuseTalk"))
+MUSETALK_PYTHON = Path(os.environ.get(
+    "MUSETALK_PYTHON", str(MUSETALK_DIR / ".venv" / "Scripts" / "python.exe")))
+MAX_AUDIO_BYTES = 20 * 1024 * 1024
+LIPSYNC = {"state": "idle", "message": "", "output": None,
+           "started_at": None, "finished_at": None, "video": None,
+           "audio": None}
 
 LOCK = threading.RLock()
 LIVE = {}          # prompt_id -> {step, step_max, node, updated, phase}
@@ -657,6 +666,106 @@ def dispatcher_loop():
         time.sleep(2)
 
 
+def musetalk_status():
+    """Installed means repo, venv python and 1.5 weights all present."""
+    checks = {
+        "dir": MUSETALK_DIR.is_dir(),
+        "python": MUSETALK_PYTHON.is_file(),
+        "unet": (MUSETALK_DIR / "models" / "musetalkV15" / "unet.pth").is_file(),
+        "config": (MUSETALK_DIR / "models" / "musetalkV15" / "musetalk.json").is_file(),
+    }
+    return {"installed": all(checks.values()), "checks": checks,
+            "dir": str(MUSETALK_DIR)}
+
+
+def validate_lipsync(payload):
+    """Return (clean, error). Video must be a gallery clip, audio an
+    uploaded mp3/wav/m4a/ogg, attestation required (same guardrails)."""
+    if not payload.get("attest_adult_fictional"):
+        return None, "Attestation required: adult fictional characters only."
+    video = Path(str(payload.get("video_name", ""))).name
+    if not video or Path(video).suffix.lower() not in (".mp4", ".webm"):
+        return None, "Pick a gallery video clip first."
+    if not (OUTPUT_DIR / video).is_file():
+        return None, "That video is not in the ComfyUI output folder."
+    audio = Path(str(payload.get("audio_name", ""))).name
+    if not audio or Path(audio).suffix.lower() not in (
+            ".mp3", ".wav", ".m4a", ".ogg"):
+        return None, "Upload an audio file (mp3, wav, m4a or ogg)."
+    if not payload.get("audio_base64"):
+        return None, "Upload an audio file (mp3, wav, m4a or ogg)."
+    try:
+        bbox_shift = int(payload.get("bbox_shift", 0))
+    except (TypeError, ValueError):
+        return None, "Mouth shift must be a number."
+    if not (-20 <= bbox_shift <= 20):
+        return None, "Mouth shift must be -20 to 20."
+    return {"video_name": video, "audio_name": audio,
+            "bbox_shift": bbox_shift}, None
+
+
+def lipsync_command(clean, audio_path, result_dir, config_path):
+    """MuseTalk 1.5 normal inference command (Windows form)."""
+    return [str(MUSETALK_PYTHON), "-m", "scripts.inference",
+            "--inference_config", str(config_path),
+            "--result_dir", str(result_dir),
+            "--unet_model_path", "models/musetalkV15/unet.pth",
+            "--unet_config", "models/musetalkV15/musetalk.json",
+            "--version", "v15", "--fps", "24",
+            "--ffmpeg_path", os.environ.get(
+                "FFMPEG_PATH", r"C:\ProgramData\chocolatey\bin"),
+            "--use_float16"]
+
+
+def run_lipsync(clean, audio_bytes):
+    """Background worker: one MuseTalk job at a time, result copied
+    into the ComfyUI output folder so it shows in the gallery."""
+    job_id = uuid.uuid4().hex[:10]
+    work = MUSETALK_DIR / "results" / f"valley-{job_id}"
+    try:
+        work.mkdir(parents=True, exist_ok=True)
+        audio_path = work / clean["audio_name"]
+        audio_path.write_bytes(audio_bytes)
+        video_path = (OUTPUT_DIR / clean["video_name"]).resolve()
+        config_path = work / "inference.yaml"
+        config_path.write_text(
+            "task_0:\n"
+            '  video_path: "' + str(video_path).replace("\\", "/") + '"\n'
+            '  audio_path: "' + str(audio_path.resolve()).replace("\\", "/") + '"\n'
+            f"  bbox_shift: {clean['bbox_shift']}\n",
+            encoding="utf-8")
+        with LOCK:
+            LIPSYNC.update(state="running",
+                           message="MuseTalk 1.5 lip-sync running on the RTX 3060.",
+                           output=None, started_at=int(time.time()),
+                           finished_at=None, video=clean["video_name"],
+                           audio=clean["audio_name"])
+        proc = subprocess.run(
+            lipsync_command(clean, audio_path, work, config_path),
+            cwd=str(MUSETALK_DIR), capture_output=True, text=True,
+            env={**os.environ, "PYTHONUTF8": "1",
+                 "PYTHONIOENCODING": "utf-8"},
+            timeout=3600)
+        (work / "musetalk.log").write_text(
+            (proc.stdout or "") + "\n" + (proc.stderr or ""), encoding="utf-8")
+        outputs = sorted(work.rglob("*.mp4"),
+                         key=lambda p: p.stat().st_mtime, reverse=True)
+        if proc.returncode != 0 or not outputs:
+            tail = ((proc.stderr or proc.stdout or "")[-600:]).strip()
+            raise RuntimeError(f"MuseTalk failed (exit {proc.returncode}). {tail}")
+        final_name = f"valley-lipsync-{job_id}.mp4"
+        shutil.copyfile(outputs[0], OUTPUT_DIR / final_name)
+        with LOCK:
+            LIPSYNC.update(state="done", output=final_name,
+                           message=f"Lip-sync done: {final_name}",
+                           finished_at=int(time.time()))
+    except Exception as e:
+        with LOCK:
+            LIPSYNC.update(state="error", message=str(e)[:800],
+                           finished_at=int(time.time()))
+
+
+
 PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -781,6 +890,27 @@ impersonate any real person.</span></label></div>
 </div>
 <div id="batchStatus"></div>
 </div>
+
+<div class="card" style="margin-top:20px">
+<h2>Lip-sync: MuseTalk 1.5</h2>
+<div class="meta">Optional step after a render. Pick a finished gallery clip,
+add a voice file (Kyla, Kokoro, Qwen), and MuseTalk repaints the mouth to
+match the audio on your RTX 3060. One GPU job at a time: it will not start
+while Wan is rendering.</div>
+<label for="lipVideo">Gallery video</label>
+<select id="lipVideo"></select>
+<label for="lipAudio">Voice audio (mp3 or wav)</label>
+<input type="file" id="lipAudio" accept="audio/mpeg,audio/wav,audio/x-wav,audio/mp4,audio/ogg,.mp3,.wav,.m4a,.ogg">
+<div class="row">
+<div><label for="lipShift">Mouth shift (bbox_shift)</label>
+<input type="number" id="lipShift" min="-20" max="20" value="0"></div>
+<div><label>MuseTalk</label><input id="lipInstalled" value="checking" disabled></div>
+</div>
+<button class="cyan" id="lipBtn" type="button">Lip-sync this clip</button>
+<div id="lipStatus"></div>
+<div class="bar big" id="lipBarWrap" style="display:none"><div id="lipBar"></div></div>
+<div id="lipResult"></div>
+</div>
 </section>
 <section>
 <div class="card"><h2>Batch progress</h2>
@@ -840,6 +970,20 @@ async function refresh(){
     $("queuePill").textContent="Queue: "+s.running+" running, "+s.pending+
       " pending"+(s.paused?", PAUSED":"");
     $("wsPill").textContent="Progress feed: "+(s.ws_ok?"live":"estimate mode");
+    const lip=s.lipsync||{};
+    $("lipInstalled").value=(s.musetalk&&s.musetalk.installed)
+      ?"MuseTalk 1.5 ready":"MuseTalk not installed yet";
+    if(lip.state&&lip.state!=="idle"){
+      $("lipStatus").textContent="Lip-sync "+lip.state+": "+(lip.message||"");
+      $("lipBarWrap").style.display="block";
+      const el=lip.started_at?(Date.now()/1000-lip.started_at):0;
+      $("lipBar").style.width=(lip.state==="done"?100:
+        lip.state==="error"?0:Math.min(90,10+el/3))+"%";
+      $("lipResult").innerHTML=(lip.state==="done"&&lip.output)
+        ?'<video src="/media/'+encodeURIComponent(lip.output)+
+          '" controls preload="metadata" style="width:100%;border-radius:12px;margin-top:10px"></video>'
+        :"";
+    }
     const batches=s.batches||[];
     latestBatch=batches.length?batches[0].batch_id:null;
     $("batchProgress").innerHTML=batches.length?batches.slice(0,3).map(b=>{
@@ -873,6 +1017,10 @@ async function refresh(){
   }catch(e){$("comfyPill").textContent="ComfyUI: unreachable";}
   try{
     const g=await (await fetch("/api/gallery")).json();
+    const lipSel=$("lipVideo");const keep=lipSel.value;
+    lipSel.innerHTML=g.items.filter(i=>i.name.endsWith(".mp4")).map(i=>
+      '<option value="'+esc(i.name)+'">'+esc(i.name)+"</option>").join("");
+    if(keep)lipSel.value=keep;
     $("gallery").innerHTML=g.items.length?g.items.map(i=>{
       const src="/media/"+encodeURIComponent(i.name);
       const media=i.name.endsWith(".mp4")||i.name.endsWith(".webm")
@@ -923,6 +1071,24 @@ $("cancelBtn").onclick=async()=>{
     ?("Cancelled "+j.cancelled+" pending video(s). Running render untouched.")
     :("Error: "+(j.error||r.status));
   refresh();};
+let lipAudioData=null,lipAudioName=null;
+$("lipAudio").addEventListener("change",e=>{
+  const f=e.target.files[0];if(!f)return;lipAudioName=f.name;
+  const r=new FileReader();r.onload=()=>{lipAudioData=r.result;};
+  r.readAsDataURL(f);});
+$("lipBtn").onclick=async()=>{
+  const btn=$("lipBtn");btn.disabled=true;
+  $("lipStatus").textContent="Starting lip-sync.";
+  try{
+    const [r,j]=await post("/api/lipsync",{video_name:$("lipVideo").value,
+      audio_name:lipAudioName,audio_base64:lipAudioData,
+      bbox_shift:parseInt($("lipShift").value),
+      attest_adult_fictional:$("attest").checked});
+    $("lipStatus").textContent=r.ok
+      ?"Lip-sync running. Watch the bar; the result lands in the gallery."
+      :("Error: "+(j.error||r.status));
+  }catch(e){$("lipStatus").textContent="Error: "+e;}
+  btn.disabled=false;refresh();};
 refresh();setInterval(refresh,2000);
 </script></body></html>
 """.replace("__NEGATIVE__", DEFAULT_NEGATIVE)
@@ -983,7 +1149,9 @@ class Handler(BaseHTTPRequestHandler):
                    "batches": batch_summaries(jobs, live_map, now)[:10],
                    "paused": STATE["paused"],
                    "paused_batches": STATE["paused_batches"],
-                   "ws_ok": WS_CONNECTED["ok"]}
+                   "ws_ok": WS_CONNECTED["ok"],
+                   "lipsync": dict(LIPSYNC),
+                   "musetalk": musetalk_status()}
             if queue is not None:
                 out["running"] = len(queue.get("queue_running", []))
                 out["pending"] = len(queue.get("queue_pending", [])) + \
@@ -1014,13 +1182,16 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/health":
             self.send_json({"ok": True, "service": "valley-video-ui",
                             "comfy": COMFY, "ws_ok": WS_CONNECTED["ok"],
-                            "paused": STATE["paused"]})
+                            "paused": STATE["paused"],
+                            "lipsync": LIPSYNC["state"],
+                            "musetalk_installed": musetalk_status()["installed"]})
         else:
             self.send_json({"error": "not found"}, 404)
 
     def do_POST(self):
         path = urlparse(self.path).path
-        if path not in ("/api/queue", "/api/batch", "/api/pause", "/api/cancel"):
+        if path not in ("/api/queue", "/api/batch", "/api/pause", "/api/cancel",
+                        "/api/lipsync"):
             self.send_json({"error": "not found"}, 404)
             return
         try:
@@ -1048,6 +1219,42 @@ class Handler(BaseHTTPRequestHandler):
                     save_state()
                 self.send_json({"ok": True, "paused": STATE["paused"],
                                 "paused_batches": STATE["paused_batches"]})
+                return
+            if path == "/api/lipsync":
+                clean, err = validate_lipsync(payload)
+                if err:
+                    self.send_json({"error": err}, 400)
+                    return
+                if not musetalk_status()["installed"]:
+                    self.send_json({"error": "MuseTalk 1.5 is not installed "
+                                    "at " + str(MUSETALK_DIR)}, 503)
+                    return
+                if LIPSYNC["state"] == "running":
+                    self.send_json({"error": "A lip-sync job is already "
+                                    "running."}, 409)
+                    return
+                try:
+                    queue = comfy_get("/queue", timeout=8)
+                    if queue.get("queue_running") or queue.get("queue_pending"):
+                        self.send_json({"error": "Wan is rendering. Lip-sync "
+                                        "waits for the GPU to be free."}, 409)
+                        return
+                except Exception:
+                    pass
+                raw = str(payload["audio_base64"])
+                if "," in raw:
+                    raw = raw.split(",", 1)[1]
+                audio_bytes = base64.b64decode(raw)
+                if len(audio_bytes) > MAX_AUDIO_BYTES:
+                    self.send_json({"error": "audio over 20 MB"}, 413)
+                    return
+                with LOCK:
+                    LIPSYNC.update(state="running", message="Starting.",
+                                   output=None, started_at=int(time.time()))
+                threading.Thread(target=run_lipsync,
+                                 args=(clean, audio_bytes),
+                                 daemon=True).start()
+                self.send_json({"ok": True, "state": "running"})
                 return
             if path == "/api/cancel":
                 count = cancel_pending(batch_id=payload.get("batch_id"),

@@ -145,6 +145,24 @@ def test_page_batch_and_progress_words():
         assert word in app.PAGE, word
 
 
+
+def test_lipsync_validation_and_page():
+    for word in ["Lip-sync: MuseTalk 1.5", "Lip-sync this clip",
+                 "Gallery video", "Voice audio", "bbox_shift"]:
+        assert word in app.PAGE, word
+    assert app.validate_lipsync({"video_name": "x.mp4"})[0] is None
+    assert app.validate_lipsync(base(video_name="x.txt",
+        audio_name="a.mp3", audio_base64="AA=="))[0] is None
+    assert app.validate_lipsync(base(video_name="missing.mp4",
+        audio_name="a.mp3", audio_base64="AA=="))[0] is None
+    assert app.validate_lipsync(base(video_name="x.mp4",
+        audio_name="a.exe", audio_base64="AA=="))[0] is None
+    cmd = app.lipsync_command({}, None, "res", "cfg.yaml")
+    assert cmd[1:3] == ["-m", "scripts.inference"]
+    assert "v15" in cmd and "--use_float16" in cmd
+    st = app.musetalk_status()
+    assert set(st["checks"]) == {"dir", "python", "unet", "config"}
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_"):
