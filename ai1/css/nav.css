@@ -28,3 +28,47 @@ nav.main-nav a:hover, nav.main-nav a[aria-current="page"] {
   color: var(--blue);
 }
 .nav-toggle { display: none; }
+/* Dec 18 pre-push bundle: prominent Shop link, rightmost nav item. Pill styling
+   from site theme, AA contrast, min 44px touch target, reduced-motion safe. */
+.shop-nav-link {
+  background: var(--pink);
+  border: 1px solid var(--pink);
+  border-radius: 999px;
+  color: #180a14 !important;
+  font-weight: 700;
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.shop-nav-link:hover { filter: brightness(1.1); color: #180a14 !important; }
+@media (prefers-reduced-motion: reduce) {
+  .shop-nav-link { transition: none; }
+}
+/* Dec 18 shop-primary P0: hero Shop CTA on ai1 homepage. Pill style matching
+   .shop-nav-link, AA contrast (#180a14 on --pink), min 44px touch target,
+   visible focus, reduced-motion safe, no assets. */
+.shop-hero-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.65rem 1.2rem;
+  border: 1px solid var(--pink);
+  border-radius: 999px;
+  background: var(--pink);
+  color: #180a14;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+}
+.shop-hero-link:hover { filter: brightness(1.1); color: #180a14; }
+.shop-hero-link:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shop-hero-link { transition: none; }
+}
